@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Study Hacker 프롬프트 복사판 | 영어 주절 찾기 코치</title>
 <style>
-:root{--ink:#1c2430;--sub:#5b6676;--line:#d9dee6;--bg:#f5f7fa;--card:#fff;--mon:#0b7a53;--tue:#1f5fbf;--wed:#b4530a;--ok:#0b7a53}
+:root{--ink:#1c2430;--sub:#5b6676;--line:#d9dee6;--bg:#f5f7fa;--card:#fff;--mon:#0b7a53;--tue:#1f5fbf;--wed:#b4530a;--com:#6b3fa0;--ok:#0b7a53}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
 header{background:var(--card);border-bottom:1px solid var(--line);padding:18px 20px 12px}
@@ -153,20 +153,29 @@ const L=[
  {h:"추가 예문",u:"짝 팀 비서 체험용",x:"The artists who visited our school have painted a mural."}]},
 {n:12,d:"wed",t:"독립 수행과 성찰",w:"12.30 수 12:00",c:[
  {h:"독립 수행 문장 D",u:"AI 없이 혼자 분석. 비서 입력 금지",x:D},
- {h:"혼자 남길 답 양식",u:"개인 메모",x:"주절 동사 전체: \n주어 전체: \n핵심 명사: \n다른 동사가 속한 절과 이유: "}]}
+ {h:"혼자 남길 답 양식",u:"개인 메모",x:"주절 동사 전체: \n주어 전체: \n핵심 명사: \n다른 동사가 속한 절과 이유: "}]},
+{n:0,d:"com",t:"과목 공통 · 막혔을 때",w:"전 차시(주로 4~8차시)",c:[
+ {h:"직접 점검 체크리스트",u:"점검 AI 무응답 시, 내 프롬프트를 읽으며 확인",x:"□ 역할: 비서가 맡을 역할이 적혀 있는가\n□ 대상: 누구를 돕는지(학년, 과목, 약점)가 적혀 있는가\n□ 조건: 어떤 상황에서 무엇을 하는지 적혀 있는가\n□ 응답 방식: 말투, 길이, 한 번에 묻는 질문 수가 적혀 있는가\n□ 금지사항: 하지 않을 일(정답 먼저 말하기 등)이 적혀 있는가",m:"빈 항목이 있으면 그 항목 한 줄을 v1에 추가"},
+ {h:"점검 AI 요청",u:"프롬프트 점검 AI 입력란, 과목 무관",x:"내 프롬프트를 읽고 학습 대상, 어려움, 비서가 해야 할 행동이 분명한지 확인해 줘. 내가 직접 고칠 수 있게 가장 모호한 부분 한 가지만 질문해 줘."},
+ {h:"정답 차단 문장",u:"비서가 정답을 바로 줄 때 내 프롬프트 끝에 추가",x:"정답을 먼저 말하지 마. 한 번에 질문 하나만 하고 내 대답을 기다려 줘. 내가 틀리면 답 대신 짧은 힌트를 하나만 줘. 힌트 안에 정답을 넣지 마."},
+ {h:"재시험 입력 틀",u:"대괄호 부분을 내 과목 문제로 교체, 고치기 전후 같은 입력 사용",x:"[문제 또는 문장]\n내 답은 [일부러 틀린 답]이야. 맞는지 확인해 줘."},
+ {h:"재시험 예시 · 영어",tag:"예시",u:"관계절 동사를 고른 오답",x:A+" 주절 동사를 찾아야 해. 내 답은 gave야. 맞는지 확인해 줘."},
+ {h:"재시험 예시 · 수학",tag:"예시",u:"근을 하나만 쓴 부분 정답",x:"x² - 5x + 6 = 0을 풀어야 해. 내 답은 x = 2 하나야. 맞는지 확인해 줘."},
+ {h:"재시험 예시 · 국어",tag:"예시",u:"꾸미는 절의 서술어를 고른 오답",x:"'나는 어제 도서관에서 빌린 책을 읽었다.'에서 문장 전체의 서술어를 찾아야 해. 내 답은 '빌린'이야. 맞는지 확인해 줘."},
+ {h:"응답 기록 양식",u:"기대와 다른 반응이 나왔을 때",x:"테스트 질문 / 기대한 반응 / 실제 응답 한 줄 / 고칠 문장 / 다시 시험한 결과"}]}
 ];
 
-const dayName={mon:"월",tue:"화",wed:"수"};
+const dayName={mon:"월",tue:"화",wed:"수",com:""};
 const nav=document.getElementById("nav"),main=document.getElementById("main"),toast=document.getElementById("toast");
 let lastDay="";
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 L.forEach(l=>{
   if(l.d!==lastDay){nav.appendChild(el("span","day",dayName[l.d]));lastDay=l.d}
-  const b=el("button",null,String(l.n).padStart(2,"0"));
+  const b=el("button",null,l.n?String(l.n).padStart(2,"0"):"공통");
   b.style.setProperty("--c","var(--"+l.d+")");b.title=l.t;b.dataset.n=l.n;b.setAttribute("aria-pressed","false");
   b.onclick=()=>show(l.n);nav.appendChild(b);
   const s=el("section");s.id="l"+l.n;s.style.setProperty("--c","var(--"+l.d+")");
-  const h=el("h2");h.appendChild(el("span",null,l.n+"차시"));h.appendChild(document.createTextNode(l.t));s.appendChild(h);
+  const h=el("h2");h.appendChild(el("span",null,l.n?l.n+"차시":"공통"));h.appendChild(document.createTextNode(l.t));s.appendChild(h);
   s.appendChild(el("p","when",l.w+" · 프롬프트 "+l.c.length+"개"));
   l.c.forEach(c=>{
     const card=el("div","card"),top=el("div","top"),left=el("div");
@@ -203,7 +212,7 @@ async function copy(txt,btn,pre){
 }
 let tm;function say(t){toast.textContent=t;toast.classList.add("show");clearTimeout(tm);tm=setTimeout(()=>toast.classList.remove("show"),1800)}
 const start=parseInt(location.hash.slice(1),10);
-show(start>=1&&start<=12?start:1);
+show(start>=0&&start<=12?start:1);
 </script>
 </body>
 </html>
