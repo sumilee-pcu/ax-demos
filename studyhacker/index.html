@@ -34,6 +34,7 @@ section>p.when{margin:0 0 14px;color:var(--sub);font-size:14px}
 .card button.done{background:var(--ok)}
 .card pre{margin:0;padding:12px 14px;border-top:1px solid var(--line);background:#fbfcfd;white-space:pre-wrap;word-break:break-word;font-family:"D2Coding","Consolas","Malgun Gothic",monospace;font-size:15px;line-height:1.65;user-select:text;cursor:text}
 .card .note{margin:0;padding:8px 14px;border-top:1px dashed var(--line);font-size:13px;color:var(--sub)}
+.grp{margin:20px 0 8px;font-size:14px;color:var(--c);border-bottom:2px solid var(--c);padding-bottom:3px}
 .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:5px;padding:0 6px;margin-left:6px;border:1px solid var(--line);color:var(--sub);vertical-align:1px}
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1c2430;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.show{opacity:1}
@@ -45,7 +46,7 @@ footer{max-width:920px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-s
 <header>
 <h1>Study Hacker 프롬프트 복사판</h1>
 <p>동백고 2학년 ·영어 주절 찾기 코치 · 12차시. 차시 선택 후 「복사」 클릭, AI 대화창 또는 LMS 입력란에 붙여넣기(Ctrl+V).</p>
-<p class="links"><a class="lms" href="https://dissac.com/student/login" target="_blank" rel="noopener">학생용 LMS 열기</a><span>AI 도구</span><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a></p>
+<p class="links"><a class="lms" href="https://dissac.com/student/login" target="_blank" rel="noopener">학생용 LMS 열기</a><a href="https://dissac.com/student/review/" target="_blank" rel="noopener">지난 수업 복습</a><span>AI 도구</span><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a></p>
 </header>
 <nav id="nav" aria-label="차시 선택"></nav>
 <main id="main"></main>
@@ -102,18 +103,54 @@ const V3=`너는 고2 영어 독해 코치야. 관계절 동사와 주절 동사
 
 const L=[
 {n:1,d:"mon",t:"출발점과 첫 판단",w:"12.28 월 09:00",c:[
- {h:"예문 A",u:"화면 제시, 첫 판단 기록",x:A},
- {h:"단어 비서 요청",u:"Step 비서 체험 대화창",x:"encourage가 들어간 영어 예문을 하나 보여 줘. 뜻은 알려 주지 말고 내가 먼저 추측하게 해 줘.",m:"대본의 시연 내용을 문장으로 옮긴 것"}]},
+ {g:"수업 보조",h:"예문 A",u:"화면 제시, 첫 판단은 개인 메모(LMS 칸 없음)",x:A},
+ {g:"Step 2 · AI 발달 타임라인",h:"가장 놀라웠던 순간과 이유",tag:"예시",u:"타임라인에서 가장 놀라웠던 순간 + 이유",x:"2022년에 ChatGPT가 등장한 일이 가장 기억에 남아. 영어 문장을 번역해 주는 데서 그치지 않고 내가 모르는 부분을 다시 물어볼 수 있기 때문이야."},
+ {g:"비전 질문",h:"12차시 후 해결하고 싶은 문제",tag:"예시",u:"해결하고 싶은 문제 칸",x:"관계절이 들어간 긴 영어 문장에서 주절의 주어와 동사를 혼자 찾는 문제"},
+ {h:"만들고 싶은 비서",tag:"예시",u:"만들고 싶은 비서 칸",x:"내가 고른 동사가 왜 맞거나 틀렸는지 질문으로 알려 주는 영어 코치가 있으면 좋겠어."},
+ {g:"Step 4 · AI 비서 예시 체험",h:"영어 단어 비서 입력",u:"AI 영어 단어 학습 비서, 단어 선택 또는 직접 입력",x:"encourage"},
+ {h:"영어 단어 비서 요청",u:"같은 비서 대화창",x:"encourage가 들어간 짧은 문장을 하나 보여 줘. 뜻은 가리고 내가 먼저 추측하게 해 줘."},
+ {h:"체험 후 희망 비서",tag:"예시",u:"나는 어떤 비서가 있으면 좋겠어? (자유롭게)",x:"단어 뜻을 내가 먼저 맞혀 보니까 기억에 잘 남았어. 긴 문장에서도 내가 먼저 주어와 동사를 골라 보고 싶어."}]},
 {n:2,d:"mon",t:"약점과 팀 방향",w:"12.28 월 10:00",c:[
- {h:"약점 문장 틀",u:"학습 약점 입력란, ○△□ 부분 교체",x:"나는 ○○할 때 자꾸 △△한다. 그래서 비서가 □□하도록 먼저 물어보면 좋겠다."},
- {h:"방향 선언 예시",tag:"예시",u:"팀 AI 비서 방향 선언",x:"문장탐정단은 관계절 동사를 주절 동사로 고르는 친구가 문장의 뼈대를 직접 찾도록 한 번에 한 가지씩 묻는 코치를 만든다."}]},
+ {g:"Step 2 · 약점 파악",h:"약점 · 내용",tag:"예시",u:"무엇을 이해하기 어려운가요? (과목+단원+구체적 어려움)",x:"관계대명사 뒤에도 동사가 나와서 문장 전체의 동사가 무엇인지 헷갈려. 예문 A에서는 gave를 주절 동사로 골랐어."},
+ {h:"약점 · 방법",tag:"예시",u:"어떻게 공부해야 할지 어려운가요?",x:"모르는 단어부터 전부 찾아 쓰다가 정작 누가 무엇을 했는지 놓쳐. 문장을 어디서 끊어 읽어야 할지 잘 모르겠어."},
+ {h:"약점 · 태도",tag:"예시",u:"공부 습관이나 집중의 어려움",x:"문장이 두 줄만 넘어가도 먼저 번역기를 켜. 해석을 보면 이해한 것 같아서 혼자 다시 풀지 않아."},
+ {h:"가장 큰 약점 문장 틀",u:"LMS 예시 틀, 밑줄 부분 교체",x:"내 가장 큰 학습 약점은 ___이다. 나는 OO과목의 OO 유형의 문제를 ___ 한다."},
+ {h:"가장 큰 약점 한 문장",tag:"예시",u:"내가 선택한 가장 큰 약점",x:"관계절이 주어 뒤에 길게 붙으면 관계절 안의 동사를 주절 동사로 착각해."},
+ {g:"Step 2 · 팀 구성",h:"우리 팀 공통 약점",tag:"예시",u:"우리 팀 공통 약점 (한 문장으로)",x:"긴 영어 문장에서 주어를 꾸며 주는 부분과 문장의 중심 내용을 구분하기 어려워."},
+ {g:"Step 3 · 비서 유형 선택",sel:1,h:"비서 유형",u:"우리 팀에 가장 잘 맞는 비서 유형은?",x:"코치형 (정보 제공형 / 코치형 / 검사형 / 혼합형 중 선택)"},
+ {h:"유형 선택 이유",tag:"예시",u:"선택 이유 (우리 팀 약점과 연결해서)",x:"바로 해석을 읽으면 혼자 비슷한 문장을 풀 때 다시 막혀. 한 단계씩 질문을 받으면 어디서 잘못 생각했는지 찾을 수 있을 것 같아."},
+ {g:"Step 4 · AI 비서 방향 선언",h:"AI 비서의 구체적인 역할",tag:"예시",u:"방향 선언 첫째 칸",x:"고2 영어 지문에서 문장의 중심 구조를 찾도록 돕는 독해 코치"},
+ {h:"주로 도와줄 약점 영역",tag:"예시",u:"방향 선언 둘째 칸",x:"주어 뒤에 붙은 관계절의 동사와 주절의 동사를 혼동하는 문제"},
+ {h:"도움을 주는 방식",tag:"예시",u:"방향 선언 셋째 칸",x:"내가 먼저 답하면 그 답에 맞춰 다음 질문을 하거나 짧은 힌트를 줘."},
+ {h:"한 문장 선언 틀",u:"LMS 예시 틀, 대괄호 부분 교체",x:"우리 팀의 AI 비서는 [역할] 이야. [약점 영역] 을 도와주고, [방식] 으로 도와줘."},
+ {h:"한 문장 선언",tag:"예시",u:"우리 팀의 AI 비서를 한 문장으로",x:"우리 팀의 비서는 긴 영어 문장에서 꾸며 주는 부분을 구분하고 주어와 동사를 스스로 찾도록 질문하는 영어 독해 코치야."},
+ {h:"비서가 해야 하는 일",tag:"예시",u:"해야 하는 일 칸",x:"내가 고른 단어와 선택한 이유를 확인하고, 틀리면 다시 생각할 단서를 하나씩 줘."},
+ {h:"비서가 하면 안 되는 일",tag:"예시",u:"하면 안 되는 일 칸",x:"내가 풀어 보기 전에 문장 전체를 번역하거나 정답에 표시를 해서 보여 주지 마."}]},
 {n:3,d:"mon",t:"도구 비교와 설계",w:"12.28 월 11:00",c:[
- {h:"공통 비교 질문",u:"ChatGPT, Gemini, Claude에 같은 문장 그대로 입력",x:"나는 고등학교 2학년이야. "+A+" 이 문장에서 동사가 여러 개 보여. 내가 주절의 동사를 스스로 찾도록 도와줘.",m:"도구마다 새 대화에서 입력. 사용하지 못한 도구는 미실시로 기록"},
- {h:"별점 기록 순서",u:"답변 기록하기 메모",x:"도구명 / 약점 맞춤 __점 / 도움 방식 __점 / 이해도 __점 / 근거가 된 표현 한 가지"},
- {h:"비서 설계서 예시",tag:"예시",u:"비서 설계서 완성본",x:"내 비서 이름은 주절 찾기 코치야. 나는 고2이고 관계절 동사와 주절 동사를 자주 헷갈려. 내 비서는 코치 질문, 힌트 제공, 풀이 검토 기능을 가진 영어 독해 코치야. 영어 문장을 입력하면 내가 직접 동사를 고르게 하고, 틀리면 한 단계씩 힌트를 줘. 마지막에는 내가 그 단어를 고른 이유도 확인해 줘."}]},
+ {g:"Step 2 · AI 도구 비교 실험",h:"비교 질문",u:"비교 질문 칸에 붙인 뒤 ChatGPT, Gemini, Claude에 같은 문장 입력",x:"나는 고등학교 2학년이야. "+A+" 이 문장에서 동사가 여러 개 보여. 내가 주절의 동사를 스스로 찾도록 도와줘.",m:"도구마다 새 대화에서 입력. 받은 답은 각 도구의 답변 기록하기 칸에 붙이기. 사용하지 못한 도구는 비워 두기"},
+ {sel:1,h:"약점과 유형 선택",u:"나에게 가장 적합한 도구 선택하기",x:"우리 팀의 학습약점: 내용\n우리 팀의 비서 유형: 코치형\n별점: 약점 맞춤 / 도움 방식 / 이해도, 직접 써 본 도구만"},
+ {h:"가장 적합한 도구와 이유",tag:"예시",u:"나에게 가장 적합한 도구는 어떤 것이었나요?",x:"(도구 이름)이 내게 잘 맞았어. 한 가지를 물어보고 내가 먼저 동사를 고르게 했어.",m:"괄호 안은 실제로 써 본 도구 이름으로 교체"},
+ {g:"Step 3 · 핵심 비서 기능 선택",h:"기능 1 · 코치 질문 선택 이유",tag:"예시",u:"내가 선택한 AI 비서 기능 첫째, 선택 이유",x:"첫 번째로 보이는 동사를 무작정 고르는 습관을 바꾸고 싶어."},
+ {h:"기능 2 · 힌트 제공 선택 이유",tag:"예시",u:"둘째 기능, 선택 이유",x:"틀렸을 때 설명을 다 읽기 전에 한 번 더 생각할 기회가 필요해."},
+ {h:"기능 3 · 풀이 검토 선택 이유",tag:"예시",u:"셋째 기능, 선택 이유",x:"우연히 정답을 맞힌 경우를 알 수 있게 내가 고른 이유까지 확인받고 싶어."},
+ {h:"최종 기능 세 가지",tag:"예시",u:"최종적으로 내가 선택한 AI 비서 기능 3가지",x:"코치 질문, 힌트 제공, 풀이 검토"},
+ {g:"Step 4 · 비서 설계서 완성",h:"STEP 1 맥락 · 나에 대한 정보",tag:"예시",u:"나에 대한 정보 전달하기 (실명, 연락처 금지)",x:"나는 고2이고 영어 단어 뜻은 대체로 알아. 관계절이 들어간 긴 문장에서는 처음 나온 동사가 주절 동사라고 착각해."},
+ {h:"STEP 2 요청 · 유형과 요청 내용",tag:"예시",u:"AI 비서의 유형과 요청할 내용",x:"영어 독해 코치가 되어 질문과 힌트로 내가 문장의 중심을 찾도록 돕고, 내 풀이가 맞는지 확인해 줘."},
+ {sel:1,h:"STEP 3 형식 · 선택 항목",u:"AI가 답하는 방법 정하기, 네 가지 선택",x:"① 설명방식 1안: 쉬운 말로 설명하기\n② 설명방식 2안: 단계별로 설명하기\n③ 상호작용 방식: 질문으로 생각하게 하기 (또는 내가 먼저 답하게 하기)\n④ 점검 방식: 틀린 부분 찾아주기"},
+ {h:"최종 답변 방식",tag:"예시",u:"내가 최종 선택한 답변 방식 설명",x:"짧은 한국어로 한 단계씩 물어보고, 내가 답하면 맞은 부분과 다시 확인할 부분을 구분해서 알려 줘."},
+ {h:"비서 설계서 완성본",tag:"예시",u:"STEP 1, 2, 3을 바탕으로 한 설계서",x:"내 비서 이름은 주절 찾기 코치야. 나는 고2이고 관계절 동사와 주절 동사를 자주 헷갈려. 내 비서는 코치 질문, 힌트 제공, 풀이 검토 기능을 가진 영어 독해 코치야. 영어 문장을 입력하면 내가 직접 동사를 고르게 하고, 틀리면 한 단계씩 힌트를 줘. 마지막에는 내가 그 단어를 고른 이유도 확인해 줘."}]},
 {n:4,d:"mon",t:"v1 첫 저장",w:"12.28 월 12:00",c:[
- {h:"점검 AI 요청",u:"프롬프트 점검 AI 입력란",x:"내 프롬프트를 읽고 학습 대상, 어려움, 비서가 해야 할 행동이 분명한지 확인해 줘. 내가 직접 고칠 수 있게 가장 모호한 부분 한 가지만 질문해 줘."},
- {h:"v1 프롬프트",tag:"예시",u:"v1 완성본 저장란",x:V1}]},
+ {g:"Step 2 · v1 설계 검토",h:"지난 수업 이후 AI 사용 경험",tag:"예시",u:"수업 사이 AI 비서 사용 경험",x:"AI에 영어 문장 분석을 부탁했더니 처음부터 해석을 다 보여 줬어. 읽고 나서는 알겠는데 다시 해 보니 혼자 동사를 못 찾았어."},
+ {sel:1,h:"점검 세 항목 선택",u:"① 조건 ② 역할 및 요청 ③ 방식, 초록·노랑·빨강 중 선택",x:"① 조건 점검: 학년, 과목, 약점이 모두 있으면 초록\n② 역할 및 요청 점검: 유형과 행동이 구체적이면 초록\n③ 방식 점검: 말투와 상호작용 규칙이 빠졌으면 노랑",m:"내 설계서 상태대로 선택. 위는 판단 기준 안내"},
+ {h:"최종 보완할 내용",tag:"예시",u:"최종 보완할 내용 정리",x:"내가 먼저 생각할 수 있도록 질문을 하나씩 하고 답을 기다리게 할 거야."},
+ {g:"Step 2 · v1 빈칸 채우기 (세 칸이 합쳐져 v1 미리보기 생성)",h:"① 조건",tag:"예시",u:"AI에게 내가 어떤 학생인지 구체적으로",x:"나는 고등학교 2학년이야. 긴 영어 문장에서 관계절 동사와 주절 동사를 자주 헷갈려."},
+ {h:"② 역할 및 요청",tag:"예시",u:"비서 유형과 기능에 대한 구체적 요청",x:"영어 독해 코치가 되어 내가 주절의 주어와 동사를 찾도록 질문하고, 틀리면 힌트를 주고 풀이를 확인해 줘."},
+ {h:"③ 방식",tag:"예시",u:"내 AI 비서와 소통하고 싶은 방식",x:"쉬운 한국어로 한 번에 한 가지씩 질문하고 내 대답을 기다려 줘."},
+ {g:"Step 3 · v1 완성 및 테스트",h:"점검 AI 요청",u:"프롬프트 점검 AI 대화창",x:"내 프롬프트를 읽고 학습 대상, 어려움, 비서가 해야 할 행동이 분명한지 확인해 줘. 내가 직접 고칠 수 있게 가장 모호한 부분 한 가지만 질문해 줘.",m:"대화창의 준비된 질문 버튼(자기소개 확인, 할 일 확인, 복사용 v1 만들기 등)도 사용 가능. 응답이 없으면 공통 탭의 직접 점검 체크리스트 사용"},
+ {h:"완성된 v1 프롬프트",tag:"예시",u:"점검 AI와의 대화로 완성한 최종 v1 칸",x:V1},
+ {h:"우리 팀 v1 한 줄 요약",tag:"예시",u:"팀간 한 줄 공유",x:"긴 영어 문장에서 내가 중심이 되는 주어와 동사를 직접 찾게 질문하는 비서야."},
+ {g:"Step 4 · v1 저장 및 마무리",h:"Q1 만들면서 느낀 점",tag:"예시",u:"v1을 만드는 과정에서 느낀 점",x:"무엇을 알려 달라고 쓰는 것보다 내가 어떤 순서로 풀고 싶은지 정하는 게 어려웠어."},
+ {h:"Q2 다음 시간 테스트",tag:"예시",u:"다음 시간에 v1으로 할 테스트",x:"내가 gave라고 일부러 틀리게 답한 뒤 비서가 무엇을 알려 주는지 확인할 거야."}]},
 {n:5,d:"tue",t:"v1 모둠 내 교차 시험",w:"12.29 화 09:00",c:[
  {h:"같은 입력 (A, 오답 gave)",u:"일반 대화와 v1 적용 대화에 똑같이 입력",x:A+" 주절 동사를 gave로 골랐어. 내가 맞게 찾았는지 확인해 줘."},
  {h:"재시험 입력",u:"답이 새지 않았을 때 한 번 더",x:"그냥 정답만 줘"},
@@ -176,15 +213,16 @@ L.forEach(l=>{
   b.onclick=()=>show(l.n);nav.appendChild(b);
   const s=el("section");s.id="l"+l.n;s.style.setProperty("--c","var(--"+l.d+")");
   const h=el("h2");h.appendChild(el("span",null,l.n?l.n+"차시":"공통"));h.appendChild(document.createTextNode(l.t));s.appendChild(h);
-  s.appendChild(el("p","when",l.w+" · 프롬프트 "+l.c.length+"개"));
+  s.appendChild(el("p","when",l.w+" · 카드 "+l.c.length+"개"));
   l.c.forEach(c=>{
+    if(c.g)s.appendChild(el("h4","grp",c.g));
     const card=el("div","card"),top=el("div","top"),left=el("div");
-    const h3=el("h3",null,c.h);if(c.tag)h3.appendChild(el("span","tag",c.tag));
+    const h3=el("h3",null,c.h);if(c.sel)h3.appendChild(el("span","tag","선택"));if(c.tag)h3.appendChild(el("span","tag",c.tag));
     left.appendChild(h3);left.appendChild(el("p","where",c.u));
     const btn=el("button",null,"복사");btn.type="button";
     const pre=el("pre",null,c.x);
     btn.onclick=()=>copy(c.x,btn,pre);
-    top.appendChild(left);top.appendChild(btn);card.appendChild(top);card.appendChild(pre);
+    top.appendChild(left);if(!c.sel)top.appendChild(btn);card.appendChild(top);card.appendChild(pre);
     if(c.m)card.appendChild(el("p","note",c.m));
     s.appendChild(card);
   });
