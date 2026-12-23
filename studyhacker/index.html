@@ -11,6 +11,10 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",san
 header{background:var(--card);border-bottom:1px solid var(--line);padding:18px 20px 12px}
 header h1{margin:0;font-size:22px}
 header p{margin:4px 0 0;color:var(--sub);font-size:14px}
+header .links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+header .links span{font-size:12px;font-weight:700;color:var(--sub);margin-left:6px}
+header .links a{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;background:#fff}
+header .links a.lms{background:var(--mon);border-color:var(--mon);color:#fff}
 nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 nav .day{font-size:12px;font-weight:700;color:var(--sub);margin:0 2px 0 8px}
 nav .day:first-child{margin-left:0}
@@ -41,6 +45,7 @@ footer{max-width:920px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-s
 <header>
 <h1>Study Hacker 프롬프트 복사판</h1>
 <p>동백고 2학년 5반 · 영어 주절 찾기 코치 · 12차시. 차시 선택 후 「복사」 클릭, AI 대화창 또는 LMS 입력란에 붙여넣기(Ctrl+V).</p>
+<p class="links"><a class="lms" href="https://dissac.com/student/login" target="_blank" rel="noopener">학생용 LMS 열기</a><span>AI 도구</span><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a></p>
 </header>
 <nav id="nav" aria-label="차시 선택"></nav>
 <main id="main"></main>
