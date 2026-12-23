@@ -73,7 +73,7 @@ footer{background:var(--card);border-top:1px solid var(--line);padding:8px 12px}
 </main>
 <footer>
 <div id="teams"></div>
-<p class="note">진행: 문제 읽기 → 20초 팀 상의 → 손가락 번호로 동시에 답하기 → 정답 공개 → 맞힌 팀 +1. 투표 문항은 정답 없음, 보기를 눌러 손든 수 기록. 키보드: ← → 이동, 스페이스 공개, T 타이머.</p>
+<p class="note">진행: 문제 읽기 → 20초 팀 상의 → 하나, 둘, 셋에 보기 번호만큼 손가락을 동시에 들기 → 정답 공개 → 맞힌 팀 +1. 투표 문항은 정답 없음, 보기를 눌러 손든 수 기록. 키보드: ← → 이동, 스페이스 공개, T 타이머.</p>
 </footer>
 <script>
 const SETS={
@@ -100,7 +100,7 @@ function draw(){
   const L=SETS[set],c=L[i];shown=false;stop();left=20;$("timer").textContent=left;$("timer").className="";
   $("no").textContent=(i+1)+" / "+L.length;
   $("kind").textContent=c.k==="poll"?"투표":c.k==="ox"?"OX":"퀴즈";$("kind").className="kind"+(c.k==="poll"?" poll":"");
-  $("how").textContent=c.k==="poll"?"손들기":c.k==="ox"?"O는 두 팔 동그라미, X는 엇갈리기":"손가락으로 번호";
+  $("how").textContent="답하는 법: "+(c.k==="poll"?"내 보기가 불릴 때 손들기":c.k==="ox"?"두 팔로 O 또는 X 만들기":"보기 번호만큼 손가락 들기");
   $("q").innerHTML=c.q;$("why").innerHTML="";
   const box=$("opts");box.innerHTML="";box.className=c.k==="ox"?"two":"";
   opts(c).forEach((t,n)=>{
