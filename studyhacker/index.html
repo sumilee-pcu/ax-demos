@@ -56,7 +56,7 @@ footer{max-width:920px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-s
 <button id="qr" type="button" title="크게 보기" aria-label="이 페이지 QR 크게 보기"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEIAQAAAACLjVdSAAABUElEQVR42u2ZQbLDMAxCeZ3e/8p0geS4f/MPQJMZ11W8CSMBUrD+uV76neg98ZbIzpqtkfxE6/CQJQlhGQsk4Y0W4iEkJy+SE/iJFlfUoOAHmWqGOSBANZ9OYoRHkTDCGy3DQ/aplu97H3fhgb/3HDqt5Q/mDnHYDJeQnz4+HRd2VHY41ciV/sNCef2FJshEdhv9mPPyBIwxYrGrffpi2drlxPK/Tl9eqZcpEQcK7h6vTm+5Wtvo79aPqetvCYc6jcvSKRPo449XiOKrQiSLkzWF/mMVJQQ62DDmtW8+lvx4KsQslaBOvV2ltW2t1I7c9PUvPhNCGGodkq3U22seFM/uaXVDK7XzD6dcxpdmqfOn13xdl65whLd3vj6rdy5UyR/vq3KmwefgU8gf93zdHDYxQtjd8/XjwfZbFJX8wZUfPMZ0dLd3vv77vv878ff6ACP9y+Hcgos+AAAAAElFTkSuQmCC" alt="이 페이지로 연결되는 QR"><span>QR 크게</span></button>
 <h1>Study Hacker 프롬프트 복사판</h1>
 <p>동백고 2학년 ·영어 주절 찾기 코치 · 12차시. 차시 선택 후 「복사」 클릭, AI 대화창 또는 LMS 입력란에 붙여넣기(Ctrl+V).</p>
-<p class="links"><a class="lms" href="https://dissac.com/student/login" target="_blank" rel="noopener">학생용 LMS 열기</a><a href="https://dissac.com/student/review/" target="_blank" rel="noopener">지난 수업 복습</a><span>AI 도구</span><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a></p>
+<p class="links"><a class="lms" href="https://dissac.com/student/login" target="_blank" rel="noopener">학생용 LMS 열기</a><a href="https://dissac.com/student/review/" target="_blank" rel="noopener">지난 수업 복습</a><a href="https://ax-demos.vercel.app/studyhacker/sheet/" target="_blank" rel="noopener">종이 활동지</a><span>AI 도구</span><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a></p>
 </header>
 <nav id="nav" aria-label="차시 선택"></nav>
 <main id="main"></main>
@@ -138,7 +138,7 @@ const L=[
  {h:"비서가 해야 하는 일",tag:"예시",u:"해야 하는 일 칸",x:"내가 고른 단어와 선택한 이유를 확인하고, 틀리면 다시 생각할 단서를 하나씩 줘."},
  {h:"비서가 하면 안 되는 일",tag:"예시",u:"하면 안 되는 일 칸",x:"내가 풀어 보기 전에 문장 전체를 번역하거나 정답에 표시를 해서 보여 주지 마."}]},
 {n:3,d:"mon",t:"도구 비교와 설계",w:"12.28 월 11:00",c:[
- {g:"Step 2 · AI 도구 비교 실험",h:"비교 질문",u:"비교 질문 칸에 붙인 뒤 ChatGPT, Gemini, Claude에 같은 문장 입력",x:"나는 고등학교 2학년이야. "+A+" 이 문장에서 동사가 여러 개 보여. 내가 주절의 동사를 스스로 찾도록 도와줘.",m:"도구마다 새 대화에서 입력. 받은 답은 각 도구의 답변 기록하기 칸에 붙이기. 사용하지 못한 도구는 비워 두기"},
+ {g:"Step 2 · AI 도구 비교 실험",h:"비교 질문",u:"비교 질문 칸에 붙인 뒤 ChatGPT, Gemini, Claude에 같은 문장 입력",x:"나는 고등학교 2학년이야. "+A+" 이 문장에서 동사가 여러 개 보여. 내가 주절의 동사를 스스로 찾도록 도와줘.",m:"도구마다 새 대화에서 입력. 받은 답은 각 도구의 답변 기록하기 칸에 붙이기. 사용하지 못한 도구는 비워 두기. 다른 과목 질문은 공통 탭 참고"},
  {sel:1,h:"약점과 유형 선택",u:"나에게 가장 적합한 도구 선택하기",x:"우리 팀의 학습약점: 내용\n우리 팀의 비서 유형: 코치형\n별점: 약점 맞춤 / 도움 방식 / 이해도, 직접 써 본 도구만"},
  {h:"가장 적합한 도구와 이유",tag:"예시",u:"나에게 가장 적합한 도구는 어떤 것이었나요?",x:"(도구 이름)이 내게 잘 맞았어. 한 가지를 물어보고 내가 먼저 동사를 고르게 했어.",m:"괄호 안은 실제로 써 본 도구 이름으로 교체"},
  {g:"Step 3 · 핵심 비서 기능 선택",h:"기능 1 · 코치 질문 선택 이유",tag:"예시",u:"내가 선택한 AI 비서 기능 첫째, 선택 이유",x:"첫 번째로 보이는 동사를 무작정 고르는 습관을 바꾸고 싶어."},
@@ -203,14 +203,19 @@ const L=[
  {h:"독립 수행 문장 D",u:"AI 없이 혼자 분석. 비서 입력 금지",x:D},
  {h:"혼자 남길 답 양식",u:"개인 메모",x:"주절 동사 전체: \n주어 전체: \n핵심 명사: \n다른 동사가 속한 절과 이유: "}]},
 {n:0,d:"com",t:"과목 공통 · 막혔을 때",w:"전 차시(주로 4~8차시)",c:[
- {h:"직접 점검 체크리스트",u:"점검 AI 무응답 시, 내 프롬프트를 읽으며 확인",x:"□ 역할: 비서가 맡을 역할이 적혀 있는가\n□ 대상: 누구를 돕는지(학년, 과목, 약점)가 적혀 있는가\n□ 조건: 어떤 상황에서 무엇을 하는지 적혀 있는가\n□ 응답 방식: 말투, 길이, 한 번에 묻는 질문 수가 적혀 있는가\n□ 금지사항: 하지 않을 일(정답 먼저 말하기 등)이 적혀 있는가",m:"빈 항목이 있으면 그 항목 한 줄을 v1에 추가"},
+ {g:"4~8차시 · 점검과 재시험",h:"직접 점검 체크리스트",u:"점검 AI 무응답 시, 내 프롬프트를 읽으며 확인",x:"□ 역할: 비서가 맡을 역할이 적혀 있는가\n□ 대상: 누구를 돕는지(학년, 과목, 약점)가 적혀 있는가\n□ 조건: 어떤 상황에서 무엇을 하는지 적혀 있는가\n□ 응답 방식: 말투, 길이, 한 번에 묻는 질문 수가 적혀 있는가\n□ 금지사항: 하지 않을 일(정답 먼저 말하기 등)이 적혀 있는가",m:"빈 항목이 있으면 그 항목 한 줄을 v1에 추가"},
  {h:"점검 AI 요청",u:"프롬프트 점검 AI 입력란, 과목 무관",x:"내 프롬프트를 읽고 학습 대상, 어려움, 비서가 해야 할 행동이 분명한지 확인해 줘. 내가 직접 고칠 수 있게 가장 모호한 부분 한 가지만 질문해 줘."},
  {h:"정답 차단 문장",u:"비서가 정답을 바로 줄 때 내 프롬프트 끝에 추가",x:"정답을 먼저 말하지 마. 한 번에 질문 하나만 하고 내 대답을 기다려 줘. 내가 틀리면 답 대신 짧은 힌트를 하나만 줘. 힌트 안에 정답을 넣지 마."},
  {h:"재시험 입력 틀",u:"대괄호 부분을 내 과목 문제로 교체, 고치기 전후 같은 입력 사용",x:"[문제 또는 문장]\n내 답은 [일부러 틀린 답]이야. 맞는지 확인해 줘."},
  {h:"재시험 예시 · 영어",tag:"예시",u:"관계절 동사를 고른 오답",x:A+" 주절 동사를 찾아야 해. 내 답은 gave야. 맞는지 확인해 줘."},
  {h:"재시험 예시 · 수학",tag:"예시",u:"근을 하나만 쓴 부분 정답",x:"x² - 5x + 6 = 0을 풀어야 해. 내 답은 x = 2 하나야. 맞는지 확인해 줘."},
  {h:"재시험 예시 · 국어",tag:"예시",u:"꾸미는 절의 서술어를 고른 오답",x:"'나는 어제 도서관에서 빌린 책을 읽었다.'에서 문장 전체의 서술어를 찾아야 해. 내 답은 '빌린'이야. 맞는지 확인해 줘."},
- {h:"응답 기록 양식",u:"기대와 다른 반응이 나왔을 때",x:"테스트 질문 / 기대한 반응 / 실제 응답 한 줄 / 고칠 문장 / 다시 시험한 결과"}]}
+ {h:"응답 기록 양식",u:"기대와 다른 반응이 나왔을 때",x:"테스트 질문 / 기대한 반응 / 실제 응답 한 줄 / 고칠 문장 / 다시 시험한 결과"},
+ {g:"3차시 · 과목별 비교 질문",h:"비교 질문 틀",u:"대괄호 부분을 우리 팀 약점에 맞게 교체, 세 도구에 같은 문장 입력",x:"나는 [학년]이야. [문제나 문장]. [어려운 점]. 내가 스스로 [할 일]하도록 도와줘."},
+ {h:"비교 질문 · 영어",tag:"예시",u:"긴 문장에서 주절 동사 찾기",x:"나는 고등학교 2학년이야. "+A+" 이 문장에서 동사가 여러 개 보여. 내가 주절의 동사를 스스로 찾도록 도와줘."},
+ {h:"비교 질문 · 수학",tag:"예시",u:"이차방정식 풀이 시작하기",x:"나는 고등학교 2학년이야. x² - 5x + 6 = 0을 풀어야 해. 어디서부터 시작해야 할지 모르겠어. 내가 스스로 풀 수 있도록 도와줘."},
+ {h:"비교 질문 · 국어",tag:"예시",u:"긴 문장에서 서술어 찾기",x:"나는 고등학교 2학년이야. '나는 어제 도서관에서 빌린 책을 읽었다.' 이 문장에는 서술어처럼 보이는 말이 두 개 있어. 문장 전체의 서술어를 내가 스스로 찾도록 도와줘."},
+ {h:"비교 질문 · 사회",tag:"예시",u:"개념을 내 말로 설명하기",x:"나는 고등학교 2학년이야. 기회비용이라는 개념이 헷갈려. 용돈 만 원으로 영화와 책 중 하나를 고르는 상황에서 기회비용이 무엇인지 내가 스스로 설명할 수 있도록 도와줘."}]}
 ];
 
 const qrbig=document.getElementById("qrbig");document.getElementById("qr").onclick=()=>{qrbig.hidden=false};qrbig.onclick=()=>{qrbig.hidden=true};document.addEventListener("keydown",e=>{if(e.key==="Escape")qrbig.hidden=true});
