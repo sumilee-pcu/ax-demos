@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Hacker 팀 퀴즈 | 교탁 화면용</title>
+<style>
+:root{--ink:#1c2430;--sub:#5b6676;--line:#d9dee6;--bg:#f5f7fa;--card:#fff;--c:#0b7a53;--ok:#0b7a53;--no:#b3261e;--poll:#6b3fa0}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar h1{margin:0 10px 0 0;font-size:18px}
+.bar button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;font-weight:700;font-size:15px}
+.bar button[aria-pressed="true"]{background:var(--c);color:#fff;border-color:var(--c)}
+.bar .sp{flex:1}
+.bar .small{font-size:13px;color:var(--sub);font-weight:400;border:0;background:none;text-decoration:underline;padding:6px 4px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;padding:2.5vh 4vw 1vh;min-height:0}
+.meta{display:flex;gap:12px;align-items:center;font-size:clamp(15px,2.2vh,22px);color:var(--sub);font-weight:700}
+.kind{color:#fff;border-radius:6px;padding:2px 12px;background:var(--c)}
+.kind.poll{background:var(--poll)}
+#q{margin:2vh 0 2.5vh;font-size:clamp(24px,4.6vh,48px);font-weight:800;text-align:center;line-height:1.35;max-width:1100px;word-break:keep-all}
+#q .en{display:block;font-family:Georgia,"Times New Roman",serif;font-weight:400;margin-top:.5em}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:1.6vh 1.6vw;width:100%;max-width:1100px}
+#opts.two{max-width:760px}
+.opt{display:flex;align-items:center;gap:14px;border:3px solid var(--line);background:var(--card);border-radius:14px;padding:1.8vh 1.4vw;font-size:clamp(18px,3.2vh,32px);font-weight:700;text-align:left;color:var(--ink);min-height:9vh}
+.opt b{flex:none;width:1.9em;height:1.9em;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:.85em}
+.opt .cnt{margin-left:auto;font-size:.8em;color:var(--poll);min-width:2em;text-align:right}
+.opt.right{border-color:var(--ok);background:#e7f5ee}
+.opt.right b{background:var(--ok);color:#fff}
+.opt.dim{opacity:.45}
+#why{min-height:3.2em;margin:2vh 0 0;font-size:clamp(16px,2.5vh,24px);text-align:center;max-width:1000px;color:var(--ink);word-break:keep-all}
+#why strong{color:var(--ok)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:1.5vh 0}
+.ctrl button{border:0;border-radius:10px;padding:10px 22px;font-size:17px;font-weight:700;background:var(--ink);color:#fff}
+.ctrl button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.ctrl button:disabled{opacity:.35;cursor:default}
+#timer{font-size:clamp(26px,4vh,40px);font-weight:800;min-width:2.4em;text-align:center;font-variant-numeric:tabular-nums}
+#timer.end{color:var(--no)}
+footer{background:var(--card);border-top:1px solid var(--line);padding:8px 12px}
+#teams{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.team{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:4px 6px 4px 12px;background:#fff}
+.team span{font-weight:700;font-size:15px}
+.team output{font-size:22px;font-weight:800;min-width:1.6em;text-align:center;color:var(--c)}
+.team button{border:0;border-radius:7px;width:30px;height:30px;font-size:18px;font-weight:800;background:var(--c);color:#fff}
+.team button.minus{background:#fff;color:var(--sub);border:1px solid var(--line)}
+.team.top{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+.note{margin:6px 0 0;text-align:center;font-size:12px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="bar">
+<h1>Study Hacker 팀 퀴즈</h1>
+<button type="button" data-set="d1" aria-pressed="true">첫날 · 몸풀기</button>
+<button type="button" data-set="d2" aria-pressed="false">둘째 날 · 복습</button>
+<span class="sp"></span>
+<button type="button" class="small" id="teamN">팀 수 변경</button>
+<button type="button" class="small" id="reset">점수 초기화</button>
+</div>
+<main>
+<div class="meta"><span id="no"></span><span id="kind" class="kind"></span><span id="how"></span></div>
+<div id="q"></div>
+<div id="opts"></div>
+<p id="why"></p>
+<div class="ctrl">
+<button type="button" class="ghost" id="prev">이전</button>
+<button type="button" class="ghost" id="start">20초 시작</button>
+<span id="timer">20</span>
+<button type="button" id="reveal">정답 공개</button>
+<button type="button" class="ghost" id="next">다음</button>
+</div>
+</main>
+<footer>
+<div id="teams"></div>
+<p class="note">진행: 문제 읽기 → 20초 팀 상의 → 손가락 번호로 동시에 답하기 → 정답 공개 → 맞힌 팀 +1. 투표 문항은 정답 없음, 보기를 눌러 손든 수 기록. 키보드: ← → 이동, 스페이스 공개, T 타이머.</p>
+</footer>
+<script>
+const SETS={
+d1:[
+ {k:"poll",q:"긴 영어 문장을 만나면 나는 먼저",o:["번역기를 켠다","모르는 단어부터 찾는다","끊어 읽어 본다","일단 넘어간다"],w:"정답 없음. 3일 동안 번역기를 켜기 전에 혼자 해 볼 한 가지를 찾는 수업"},
+ {k:"poll",q:"요즘 내가 AI를 가장 자주 쓰는 때",o:["숙제나 공부","궁금한 것 물어보기","그림·놀이","거의 안 쓴다"],w:"정답 없음. 안 써 본 사람도 오늘 처음 써 보면 충분"},
+ {k:"ox",q:"알파고와 이세돌의 바둑 대결은 2016년에 열렸다",a:0,w:"<strong>O</strong>. 2016년, 알파고가 4 대 1로 승리"},
+ {k:"ox",q:"AI는 같은 질문을 받으면 항상 똑같은 답을 한다",a:1,w:"<strong>X</strong>. 같은 질문에도 답이 달라질 수 있음. 그래서 같은 입력으로 여러 번 시험"},
+ {k:"poll",q:"내 공부에 AI 비서가 있다면 원하는 유형",o:["답을 바로 알려 주는 비서","질문으로 생각하게 하는 비서","내 풀이를 검사하는 비서","아직 모르겠다"],w:"정답 없음. 2교시에 팀별로 비서 유형 선택"}
+],
+d2:[
+ {k:"quiz",q:"프롬프트 설계 3요소가 아닌 것",o:["맥락","요청","형식","정답"],a:3,w:"<strong>정답</strong>. 3요소는 맥락, 요청, 형식"},
+ {k:"quiz",q:"「나는 고2이고 긴 영어 문장이 어려워」는 3요소 중 어디",o:["맥락","요청","형식","해당 없음"],a:0,w:"<strong>맥락</strong>. 나에 대한 정보를 전달하는 부분"},
+ {k:"quiz",q:"답을 바로 알려 주지 않고 질문으로 생각하게 하는 비서 유형",o:["정보 제공형","코치형","검사형","번역형"],a:1,w:"<strong>코치형</strong>. 스스로 생각하며 배우는 유형"},
+ {k:"quiz",q:"이 문장 전체를 이끄는 동사<span class='en'>The movie that my friend recommended was really funny.</span>",o:["recommended","was","funny","that"],a:1,w:"<strong>was</strong>. recommended는 어떤 영화인지 설명하는 부분의 동사"},
+ {k:"ox",q:"힌트 안에 정답 단어가 들어 있어도 좋은 힌트다",a:1,w:"<strong>X</strong>. 답이 보이면 다시 풀 기회가 사라짐. 오늘 내 v1의 힌트 점검"}
+]};
+const $=id=>document.getElementById(id);
+let set="d1",i=0,shown=false,tick=null,left=20;
+let st=JSON.parse(localStorage.getItem("shquiz")||"null")||{n:8,score:{}};
+function save(){try{localStorage.setItem("shquiz",JSON.stringify(st))}catch(e){}}
+function opts(c){return c.k==="ox"?["O","X"]:c.o}
+function draw(){
+  const L=SETS[set],c=L[i];shown=false;stop();left=20;$("timer").textContent=left;$("timer").className="";
+  $("no").textContent=(i+1)+" / "+L.length;
+  $("kind").textContent=c.k==="poll"?"투표":c.k==="ox"?"OX":"퀴즈";$("kind").className="kind"+(c.k==="poll"?" poll":"");
+  $("how").textContent=c.k==="poll"?"손들기":c.k==="ox"?"O는 두 팔 동그라미, X는 엇갈리기":"손가락으로 번호";
+  $("q").innerHTML=c.q;$("why").innerHTML="";
+  const box=$("opts");box.innerHTML="";box.className=c.k==="ox"?"two":"";
+  opts(c).forEach((t,n)=>{
+    const b=document.createElement("button");b.type="button";b.className="opt";
+    const m=document.createElement("b");m.textContent=c.k==="ox"?t:(n+1);b.appendChild(m);
+    if(c.k!=="ox"){const s=document.createElement("span");s.textContent=t;b.appendChild(s)}
+    if(c.k==="poll"){const k=document.createElement("span");k.className="cnt";k.textContent="";b.appendChild(k);let v=0;
+      b.onclick=()=>{v++;k.textContent=v+"명"};b.oncontextmenu=e=>{e.preventDefault();v=Math.max(0,v-1);k.textContent=v?v+"명":""}}
+    box.appendChild(b);
+  });
+  $("reveal").textContent=c.k==="poll"?"한마디 보기":"정답 공개";
+  $("prev").disabled=i===0;$("next").disabled=i===L.length-1;
+}
+function reveal(){
+  const c=SETS[set][i];shown=true;stop();$("why").innerHTML=c.w;
+  if(c.k!=="poll")[...$("opts").children].forEach((b,n)=>b.classList.add(n===c.a?"right":"dim"));
+}
+function stop(){clearInterval(tick);tick=null;$("start").textContent="20초 시작"}
+function start(){
+  if(tick){stop();return}
+  if(left<=0)left=20;$("timer").className="";$("timer").textContent=left;$("start").textContent="멈춤";
+  tick=setInterval(()=>{left--;$("timer").textContent=left;if(left<=0){stop();$("timer").className="end";$("timer").textContent="끝"}},1000);
+}
+function teams(){
+  const box=$("teams");box.innerHTML="";
+  const max=Math.max(0,...Array.from({length:st.n},(_,n)=>st.score[n]||0));
+  for(let n=0;n<st.n;n++){
+    const v=st.score[n]||0,d=document.createElement("div");d.className="team"+(max>0&&v===max?" top":"");
+    const s=document.createElement("span");s.textContent=(n+1)+"팀";const o=document.createElement("output");o.textContent=v;
+    const m=document.createElement("button");m.type="button";m.className="minus";m.textContent="−";m.setAttribute("aria-label",(n+1)+"팀 1점 빼기");
+    const p=document.createElement("button");p.type="button";p.textContent="+";p.setAttribute("aria-label",(n+1)+"팀 1점 더하기");
+    m.onclick=()=>{st.score[n]=Math.max(0,v-1);save();teams()};p.onclick=()=>{st.score[n]=v+1;save();teams()};
+    d.append(s,o,m,p);box.appendChild(d);
+  }
+}
+document.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{set=b.dataset.set;i=0;
+  document.querySelectorAll("[data-set]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));draw()});
+$("prev").onclick=()=>{if(i>0){i--;draw()}};
+$("next").onclick=()=>{if(i<SETS[set].length-1){i++;draw()}};
+$("reveal").onclick=reveal;$("start").onclick=start;
+$("reset").onclick=()=>{if(confirm("모든 팀 점수를 0으로 되돌릴까요?")){st.score={};save();teams()}};
+$("teamN").onclick=()=>{const v=parseInt(prompt("팀 수 (2~12)",st.n),10);if(v>=2&&v<=12){st.n=v;save();teams()}};
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(e.key==="ArrowRight")$("next").click();else if(e.key==="ArrowLeft")$("prev").click();
+  else if(e.key===" "){e.preventDefault();reveal()}else if(e.key==="t"||e.key==="T")start();
+});
+if(location.hash==="#2")document.querySelector('[data-set="d2"]').click();else draw();
+teams();
+</script>
+</body>
+</html>
