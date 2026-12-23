@@ -11,6 +11,15 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",san
 header{background:var(--card);border-bottom:1px solid var(--line);padding:18px 20px 12px}
 header h1{margin:0;font-size:22px}
 header p{margin:4px 0 0;color:var(--sub);font-size:14px}
+header{overflow:hidden}
+#qr{float:right;margin:0 0 6px 14px;padding:4px 4px 2px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font:inherit;text-align:center}
+#qr img{display:block;width:92px;height:92px;image-rendering:pixelated}
+#qr span{font-size:11px;color:var(--sub);font-weight:700}
+#qrbig{position:fixed;inset:0;z-index:20;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+#qrbig[hidden]{display:none}
+#qrbig img{width:min(72vmin,640px);height:auto;image-rendering:pixelated}
+#qrbig p{margin:14px 0 0;font-size:clamp(20px,4vmin,40px);font-weight:700}
+#qrbig p.hint{font-size:14px;font-weight:400;color:var(--sub)}
 header .links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 header .links span{font-size:12px;font-weight:700;color:var(--sub);margin-left:6px}
 header .links a{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;background:#fff}
@@ -39,11 +48,12 @@ section>p.when{margin:0 0 14px;color:var(--sub);font-size:14px}
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1c2430;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.show{opacity:1}
 footer{max-width:920px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-size:13px}
-@media print{nav,#toast,.card button{display:none}section{display:block;break-inside:avoid}}
+@media print{nav,#toast,#qrbig,.card button{display:none}section{display:block;break-inside:avoid}}
 </style>
 </head>
 <body>
 <header>
+<button id="qr" type="button" title="크게 보기" aria-label="이 페이지 QR 크게 보기"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEIAQAAAACLjVdSAAABUElEQVR42u2ZQbLDMAxCeZ3e/8p0geS4f/MPQJMZ11W8CSMBUrD+uV76neg98ZbIzpqtkfxE6/CQJQlhGQsk4Y0W4iEkJy+SE/iJFlfUoOAHmWqGOSBANZ9OYoRHkTDCGy3DQ/aplu97H3fhgb/3HDqt5Q/mDnHYDJeQnz4+HRd2VHY41ciV/sNCef2FJshEdhv9mPPyBIwxYrGrffpi2drlxPK/Tl9eqZcpEQcK7h6vTm+5Wtvo79aPqetvCYc6jcvSKRPo449XiOKrQiSLkzWF/mMVJQQ62DDmtW8+lvx4KsQslaBOvV2ltW2t1I7c9PUvPhNCGGodkq3U22seFM/uaXVDK7XzD6dcxpdmqfOn13xdl65whLd3vj6rdy5UyR/vq3KmwefgU8gf93zdHDYxQtjd8/XjwfZbFJX8wZUfPMZ0dLd3vv77vv878ff6ACP9y+Hcgos+AAAAAElFTkSuQmCC" alt="이 페이지로 연결되는 QR"><span>QR 크게</span></button>
 <h1>Study Hacker 프롬프트 복사판</h1>
 <p>동백고 2학년 ·영어 주절 찾기 코치 · 12차시. 차시 선택 후 「복사」 클릭, AI 대화창 또는 LMS 입력란에 붙여넣기(Ctrl+V).</p>
 <p class="links"><a class="lms" href="https://dissac.com/student/login" target="_blank" rel="noopener">학생용 LMS 열기</a><a href="https://dissac.com/student/review/" target="_blank" rel="noopener">지난 수업 복습</a><span>AI 도구</span><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a></p>
@@ -53,6 +63,7 @@ footer{max-width:920px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-s
 <footer>
 <p>v1, v2, v3는 가상 사례(하늘, 문장탐정단)의 예시. 실제 제출은 각자 작성한 문장 기준. 실명, 학번, 접속 코드 입력 금지.</p>
 </footer>
+<div id="qrbig" hidden><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEIAQAAAACLjVdSAAABUElEQVR42u2ZQbLDMAxCeZ3e/8p0geS4f/MPQJMZ11W8CSMBUrD+uV76neg98ZbIzpqtkfxE6/CQJQlhGQsk4Y0W4iEkJy+SE/iJFlfUoOAHmWqGOSBANZ9OYoRHkTDCGy3DQ/aplu97H3fhgb/3HDqt5Q/mDnHYDJeQnz4+HRd2VHY41ciV/sNCef2FJshEdhv9mPPyBIwxYrGrffpi2drlxPK/Tl9eqZcpEQcK7h6vTm+5Wtvo79aPqetvCYc6jcvSKRPo449XiOKrQiSLkzWF/mMVJQQ62DDmtW8+lvx4KsQslaBOvV2ltW2t1I7c9PUvPhNCGGodkq3U22seFM/uaXVDK7XzD6dcxpdmqfOn13xdl65whLd3vj6rdy5UyR/vq3KmwefgU8gf93zdHDYxQtjd8/XjwfZbFJX8wZUfPMZ0dLd3vv77vv878ff6ACP9y+Hcgos+AAAAAElFTkSuQmCC" alt="이 페이지로 연결되는 QR"><p>ax-demos.vercel.app/studyhacker</p><p class="hint">화면을 누르면 닫힘</p></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 const A="The advice that my teachers gave me was more useful than I expected.";
@@ -202,6 +213,7 @@ const L=[
  {h:"응답 기록 양식",u:"기대와 다른 반응이 나왔을 때",x:"테스트 질문 / 기대한 반응 / 실제 응답 한 줄 / 고칠 문장 / 다시 시험한 결과"}]}
 ];
 
+const qrbig=document.getElementById("qrbig");document.getElementById("qr").onclick=()=>{qrbig.hidden=false};qrbig.onclick=()=>{qrbig.hidden=true};document.addEventListener("keydown",e=>{if(e.key==="Escape")qrbig.hidden=true});
 const dayName={mon:"월",tue:"화",wed:"수",com:""};
 const nav=document.getElementById("nav"),main=document.getElementById("main"),toast=document.getElementById("toast");
 let lastDay="";
