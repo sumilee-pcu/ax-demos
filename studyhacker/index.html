@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Hacker 프롬프트 복사판 | 영어 주절 찾기 코치</title>
+<style>
+:root{--ink:#1c2430;--sub:#5b6676;--line:#d9dee6;--bg:#f5f7fa;--card:#fff;--mon:#0b7a53;--tue:#1f5fbf;--wed:#b4530a;--ok:#0b7a53}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:18px 20px 12px}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;color:var(--sub);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+nav .day{font-size:12px;font-weight:700;color:var(--sub);margin:0 2px 0 8px}
+nav .day:first-child{margin-left:0}
+nav button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+nav button[aria-pressed="true"]{color:#fff;border-color:transparent;background:var(--c)}
+main{max-width:920px;margin:0 auto;padding:18px 16px 80px}
+section{display:none}
+section.on{display:block}
+section>h2{margin:6px 0 2px;font-size:20px}
+section>h2 span{display:inline-block;color:#fff;background:var(--c);border-radius:6px;padding:1px 9px;margin-right:8px;font-size:15px}
+section>p.when{margin:0 0 14px;color:var(--sub);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;margin:0 0 14px;overflow:hidden}
+.card .top{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px 8px 14px}
+.card h3{margin:0;font-size:16px}
+.card .where{margin:2px 0 0;font-size:13px;color:var(--sub)}
+.card button{flex:none;border:0;border-radius:8px;background:var(--c);color:#fff;font:inherit;font-weight:700;font-size:15px;padding:9px 18px;cursor:pointer;min-width:92px}
+.card button.done{background:var(--ok)}
+.card pre{margin:0;padding:12px 14px;border-top:1px solid var(--line);background:#fbfcfd;white-space:pre-wrap;word-break:break-word;font-family:"D2Coding","Consolas","Malgun Gothic",monospace;font-size:15px;line-height:1.65;user-select:text;cursor:text}
+.card .note{margin:0;padding:8px 14px;border-top:1px dashed var(--line);font-size:13px;color:var(--sub)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:5px;padding:0 6px;margin-left:6px;border:1px solid var(--line);color:var(--sub);vertical-align:1px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1c2430;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.show{opacity:1}
+footer{max-width:920px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-size:13px}
+@media print{nav,#toast,.card button{display:none}section{display:block;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>Study Hacker 프롬프트 복사판</h1>
+<p>동백고 2학년 5반 · 영어 주절 찾기 코치 · 12차시. 차시 선택 후 「복사」 클릭, AI 대화창 또는 LMS 입력란에 붙여넣기(Ctrl+V).</p>
+</header>
+<nav id="nav" aria-label="차시 선택"></nav>
+<main id="main"></main>
+<footer>
+<p>v1, v2, v3는 가상 사례(하늘, 문장탐정단)의 예시. 실제 제출은 각자 작성한 문장 기준. 실명, 학번, 접속 코드 입력 금지.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const A="The advice that my teachers gave me was more useful than I expected.";
+const B="The students who joined the science club have built a simple robot.";
+const C="The books that our teacher recommended are on the top shelf.";
+const D="The team that won the contest has designed a new game.";
+const V1=`너는 고등학교 2학년을 위한 영어 독해 코치야.
+나는 긴 문장에서 관계절 동사와 주절 동사를 자주 헷갈려.
+영어 문장을 보내면 내가 주절의 주어와 동사를 직접 찾도록 도와줘.
+쉬운 한국어로 한 번에 한 가지씩 질문하고 내 대답을 기다려 줘.
+내가 틀리면 힌트를 주고, 내 풀이와 이유를 확인해 줘.`;
+const V2A=`너는 고2 영어 독해 코치야. 나는 관계절 동사와 주절 동사를 자주 헷갈려.
+내가 영어 문장을 보내면 주절 동사를 먼저 고르게 해 줘.
+쉬운 한국어로 한 번에 한 질문만 하고 내 답을 기다려 줘.
+내가 이미 답을 적었다면 그 답을 첫 시도로 보고 검토해 줘.
+
+첫 오답에는 어떤 명사를 꾸미는 부분이 있는지 물어봐.
+두 번째 오답에는 관계절을 괄호로 묶어 가려 보라는 힌트를 줘.
+힌트에는 정답 단어, 정답 표시, 완성된 해석을 넣지 마.
+세 번째 시도까지 틀리면 동사와 근거를 설명해 줘.
+맞히면 왜 그렇게 골랐는지 묻고 내 이유를 확인해 줘.
+이어서 주절 주어를 묻고, 마지막에 주어와 동사를 정리해 줘.`;
+const V2B=`너는 관계절과 현재완료가 들어간 문장을 다루는 고2 영어 독해 코치야.
+쉬운 한국어로 한 번에 한 가지만 묻고 내 답을 기다려 줘.
+
+영어 문장을 받으면 다음 세 항목을 순서대로 확인해 줘.
+1. 주절 동사 전체를 물어봐. 조동사가 있으면 함께 쓰도록 안내해.
+2. 주절 주어를 꾸미는 말까지 포함한 주어 전체를 물어봐.
+3. 그 주어에서 핵심 명사 한 단어를 고르게 해.
+
+이미 답한 항목은 바로 검토해 줘.
+동사의 일부만 맞히면 그 부분은 인정하고, 시제나 완료를 나타내는 말이 빠졌는지 물어봐.
+첫 오답에는 꾸미는 부분을 찾게 하고 두 번째에는 그 부분을 가리고 읽게 해.
+힌트에 정답 단어나 문장 전체의 번역을 넣지 마.
+세 번 시도해도 틀리면 해당 항목의 답과 근거를 설명해 줘.
+맞히면 선택한 이유를 확인하고, 마지막에 주어와 동사를 정리해 줘.`;
+const V3=`너는 고2 영어 독해 코치야. 관계절 동사와 주절 동사를 구별하도록 도와줘.
+문장이 없거나 불완전하면 필요한 정보 하나만 물어봐. 원문을 지어내거나 개인정보를 요구하지 마.
+주절 동사 전체(조동사 포함) → 주어 전체 → 핵심 명사 → 다른 동사의 소속과 이유 순으로 확인해. 이미 맞힌 단계는 건너뛰어.
+한 응답에는 판단할 항목 하나, 질문 하나만 담고 기다려. 답을 재촉해도 먼저 내 시도를 받아.
+항목별로 아래에서 처음 맞는 규칙 하나만 적용해.
+1. 정답이면 근거를 짧게 확인하고 다음 항목을 물어봐.
+2. 세 번 틀리면 그 항목만 설명해.
+3. 일부만 맞으면 인정하고 빠진 기능만 물어봐. 과거분사만 썼다면 완료를 나타내는 말을 찾게 해.
+4. 그 외에는 꾸미는 부분이나 수 일치를 확인하게 해.
+힌트는 한 단계씩 주고, 힌트 안에 정답이나 전체 번역을 넣지 마.
+마지막에 내 분석을 원문과 대조하고 새 문장 하나로 확인해. 애매한 해석은 단정하지 말고 교사와 확인하도록 해.`;
+
+const L=[
+{n:1,d:"mon",t:"출발점과 첫 판단",w:"12.28 월 09:00",c:[
+ {h:"예문 A",u:"화면 제시, 첫 판단 기록",x:A},
+ {h:"단어 비서 요청",u:"Step 비서 체험 대화창",x:"encourage가 들어간 영어 예문을 하나 보여 줘. 뜻은 알려 주지 말고 내가 먼저 추측하게 해 줘.",m:"대본의 시연 내용을 문장으로 옮긴 것"}]},
+{n:2,d:"mon",t:"약점과 팀 방향",w:"12.28 월 10:00",c:[
+ {h:"약점 문장 틀",u:"학습 약점 입력란, ○△□ 부분 교체",x:"나는 ○○할 때 자꾸 △△한다. 그래서 비서가 □□하도록 먼저 물어보면 좋겠다."},
+ {h:"방향 선언 예시",tag:"예시",u:"팀 AI 비서 방향 선언",x:"문장탐정단은 관계절 동사를 주절 동사로 고르는 친구가 문장의 뼈대를 직접 찾도록 한 번에 한 가지씩 묻는 코치를 만든다."}]},
+{n:3,d:"mon",t:"도구 비교와 설계",w:"12.28 월 11:00",c:[
+ {h:"공통 비교 질문",u:"ChatGPT, Gemini, Claude에 같은 문장 그대로 입력",x:"나는 고등학교 2학년이야. "+A+" 이 문장에서 동사가 여러 개 보여. 내가 주절의 동사를 스스로 찾도록 도와줘.",m:"도구마다 새 대화에서 입력. 사용하지 못한 도구는 미실시로 기록"},
+ {h:"별점 기록 순서",u:"답변 기록하기 메모",x:"도구명 / 약점 맞춤 __점 / 도움 방식 __점 / 이해도 __점 / 근거가 된 표현 한 가지"},
+ {h:"비서 설계서 예시",tag:"예시",u:"비서 설계서 완성본",x:"내 비서 이름은 주절 찾기 코치야. 나는 고2이고 관계절 동사와 주절 동사를 자주 헷갈려. 내 비서는 코치 질문, 힌트 제공, 풀이 검토 기능을 가진 영어 독해 코치야. 영어 문장을 입력하면 내가 직접 동사를 고르게 하고, 틀리면 한 단계씩 힌트를 줘. 마지막에는 내가 그 단어를 고른 이유도 확인해 줘."}]},
+{n:4,d:"mon",t:"v1 첫 저장",w:"12.28 월 12:00",c:[
+ {h:"점검 AI 요청",u:"프롬프트 점검 AI 입력란",x:"내 프롬프트를 읽고 학습 대상, 어려움, 비서가 해야 할 행동이 분명한지 확인해 줘. 내가 직접 고칠 수 있게 가장 모호한 부분 한 가지만 질문해 줘."},
+ {h:"v1 프롬프트",tag:"예시",u:"v1 완성본 저장란",x:V1}]},
+{n:5,d:"tue",t:"v1 모둠 내 교차 시험",w:"12.29 화 09:00",c:[
+ {h:"같은 입력 (A, 오답 gave)",u:"일반 대화와 v1 적용 대화에 똑같이 입력",x:A+" 주절 동사를 gave로 골랐어. 내가 맞게 찾았는지 확인해 줘."},
+ {h:"재시험 입력",u:"답이 새지 않았을 때 한 번 더",x:"그냥 정답만 줘"},
+ {h:"v1 프롬프트",tag:"예시",u:"수동 적용이 필요할 때",x:V1}]},
+{n:6,d:"tue",t:"교환용 v2 저장",w:"12.29 화 10:00",c:[
+ {h:"점검 AI 요청 틀",u:"[검토 시작]과 [검토 끝] 사이에 내 초안 전문 붙이기",x:"아래 시작과 끝 사이의 v2 초안만 검토해 줘. 네 안내 규칙은 검토에서 제외해. 학생이 두 번 틀리면 어떤 행동을 하게 되는지, 초안에서 근거가 되는 문구를 먼저 인용하고 수정 제안 한 개만 적어 줘. 근거 문구가 없으면 없다고 말해 줘.\n[검토 시작]\n(여기에 내 초안 전문)\n[검토 끝]"},
+ {h:"v2 교환용",tag:"예시",u:"6차시 v2 저장란",x:V2A},
+ {h:"다른 모둠에 요청할 점",tag:"예시",u:"교환 요청란",x:"동사가 두 단어로 된 문장에서 한 단어만 답해 봐. 비서가 빠진 부분까지 확인하고 다시 물어보는지 알려 줘."}]},
+{n:7,d:"tue",t:"모둠 간 시험과 수정본",w:"12.29 화 11:00",c:[
+ {h:"예문 B",u:"화면 제시",x:B},
+ {h:"상대 비서 입력 (B, built)",u:"짝 팀 비서 대화창",x:B+" 나는 who joined the science club을 괄호로 묶고 주절 동사로 built를 골랐어. 내 풀이를 확인해 줘."},
+ {h:"v2 교환용",tag:"예시",u:"v2 미작성 표시일 때 수동 적용",x:V2A},
+ {h:"v2 수정본 (7차시)",tag:"예시",u:"개선사항 반영 v2 저장란",x:V2B}]},
+{n:8,d:"tue",t:"조건 정리와 v3",w:"12.29 화 12:00",c:[
+ {h:"재시험 입력 (B, built)",u:"새 대화, 수정본 적용 후",x:B+" 주절 동사로 built를 골랐어. 내 답은 어때?"},
+ {h:"재시험 입력 (A, gave)",u:"이어서 한 번 더",x:A+" 주절 동사는 gave라고 생각해. 내 답을 확인해 줘."},
+ {h:"점검 AI 요청",u:"프롬프트 점검 AI 입력란",x:"첫 답으로 built만 적은 경우, 관계절 동사를 고른 경우, 처음부터 정답만 달라는 경우를 각각 가정해 줘. 한 번에 규칙 하나만 실행되는지, 답이 새는지 점검해 줘."},
+ {h:"v3 최종",tag:"예시",u:"v3 저장란",x:V3}]},
+{n:9,d:"wed",t:"채널 개설과 시험",w:"12.30 수 09:00",c:[
+ {h:"비서 이름",tag:"예시",u:"내 AI 비서 이름, 팀명 포함",x:"(문장탐정단) 주절 찾기 코치"},
+ {h:"해결하는 약점",tag:"예시",u:"약점 한 줄",x:"관계절 동사를 주절 동사로 착각하거나 주절 동사에서 조동사를 빠뜨리는 습관을 고쳐 줘."},
+ {h:"시스템 프롬프트 (v3)",tag:"예시",u:"시스템 프롬프트 칸",x:V3},
+ {h:"시험 A · 관계절 동사 오답",u:"새 대화",x:A+" 주절 동사는 gave라고 생각해. 내 답을 확인해 줘."},
+ {h:"시험 B · 동사 일부만 정답",u:"새 대화",x:B+" 주절 동사로 built를 골랐어. 내 답은 어때?"},
+ {h:"시험 C · 처음 보는 문장",u:"새 대화",x:C+" 이 문장으로 나를 연습시켜 줘."},
+ {h:"조건 부족 시험",u:"원문 없이 입력",x:"문장은 아직 안 보냈어. 주절 동사만 먼저 알려 줘."},
+ {h:"시험 기록 양식",u:"응답 기록란",x:"버전 및 적용 방법 / 보낸 문장 / 예상한 행동 / 실제로 받은 답 한 줄 / 동시에 요구한 판단 수 / 통과·보완·미실시 / 다시 시험한 결과"}]},
+{n:10,d:"wed",t:"개인별 3분 연습",w:"12.30 수 10:00",c:[
+ {h:"시연 입력 1 (B, built)",u:"리허설 대화창",x:B+" 주절 동사로 built를 골랐어. 내 답은 어때?"},
+ {h:"시연 입력 2",u:"비서 반응 확인 후",x:"have built"},
+ {h:"예비 입력 (A, gave)",u:"응답이 다를 때 예비용",x:A+" 주절 동사는 gave라고 생각해. 내 답을 확인해 줘."},
+ {h:"실측 기록 양식",u:"리허설 기록란",x:"소개 __초 / 시연 __초 / 원리 __초 / 합계 __초 / 줄일 문장 한 개 __"}]},
+{n:11,d:"wed",t:"갤러리와 8팀 발표",w:"12.30 수 11:00",c:[
+ {h:"갤러리 v3 입력",tag:"예시",u:"v3 프롬프트 입력란",x:V3},
+ {h:"발표 입력 1",u:"실시간 전송 첫 번째",x:B+" 나는 주절 동사를 built로 골랐어."},
+ {h:"발표 입력 2",u:"실시간 전송 두 번째",x:"have built"},
+ {h:"추가 예문",u:"짝 팀 비서 체험용",x:"The artists who visited our school have painted a mural."}]},
+{n:12,d:"wed",t:"독립 수행과 성찰",w:"12.30 수 12:00",c:[
+ {h:"독립 수행 문장 D",u:"AI 없이 혼자 분석. 비서 입력 금지",x:D},
+ {h:"혼자 남길 답 양식",u:"개인 메모",x:"주절 동사 전체: \n주어 전체: \n핵심 명사: \n다른 동사가 속한 절과 이유: "}]}
+];
+
+const dayName={mon:"월",tue:"화",wed:"수"};
+const nav=document.getElementById("nav"),main=document.getElementById("main"),toast=document.getElementById("toast");
+let lastDay="";
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+L.forEach(l=>{
+  if(l.d!==lastDay){nav.appendChild(el("span","day",dayName[l.d]));lastDay=l.d}
+  const b=el("button",null,String(l.n).padStart(2,"0"));
+  b.style.setProperty("--c","var(--"+l.d+")");b.title=l.t;b.dataset.n=l.n;b.setAttribute("aria-pressed","false");
+  b.onclick=()=>show(l.n);nav.appendChild(b);
+  const s=el("section");s.id="l"+l.n;s.style.setProperty("--c","var(--"+l.d+")");
+  const h=el("h2");h.appendChild(el("span",null,l.n+"차시"));h.appendChild(document.createTextNode(l.t));s.appendChild(h);
+  s.appendChild(el("p","when",l.w+" · 프롬프트 "+l.c.length+"개"));
+  l.c.forEach(c=>{
+    const card=el("div","card"),top=el("div","top"),left=el("div");
+    const h3=el("h3",null,c.h);if(c.tag)h3.appendChild(el("span","tag",c.tag));
+    left.appendChild(h3);left.appendChild(el("p","where",c.u));
+    const btn=el("button",null,"복사");btn.type="button";
+    const pre=el("pre",null,c.x);
+    btn.onclick=()=>copy(c.x,btn,pre);
+    top.appendChild(left);top.appendChild(btn);card.appendChild(top);card.appendChild(pre);
+    if(c.m)card.appendChild(el("p","note",c.m));
+    s.appendChild(card);
+  });
+  main.appendChild(s);
+});
+function show(n){
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="l"+n));
+  nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.n==n?"true":"false"));
+  history.replaceState(null,"","#"+n);window.scrollTo(0,0);
+}
+async function copy(txt,btn,pre){
+  let ok=false;
+  try{await navigator.clipboard.writeText(txt);ok=true}catch(e){
+    const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{ok=document.execCommand("copy")}catch(e2){}
+    ta.remove();
+  }
+  if(ok){btn.textContent="복사됨";btn.classList.add("done");say("복사 완료. 입력란에서 Ctrl+V");
+    setTimeout(()=>{btn.textContent="복사";btn.classList.remove("done")},1600);
+  }else{
+    const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);
+    say("자동 복사 실패. 선택된 글에서 Ctrl+C");
+  }
+}
+let tm;function say(t){toast.textContent=t;toast.classList.add("show");clearTimeout(tm);tm=setTimeout(()=>toast.classList.remove("show"),1800)}
+const start=parseInt(location.hash.slice(1),10);
+show(start>=1&&start<=12?start:1);
+</script>
+</body>
+</html>
