@@ -69,7 +69,8 @@ footer{max-width:920px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-s
 const A="The advice that my teachers gave me was more useful than I expected.";
 const B="The students who joined the science club have built a simple robot.";
 const C="The books that our teacher recommended are on the top shelf.";
-const D="The team that won the contest has designed a new game.";
+const D="VGhlIHRlYW0gdGhhdCB3b24gdGhlIGNvbnRlc3QgaGFzIGRlc2lnbmVkIGEgbmV3IGdhbWUu";
+const OPEN12=Date.UTC(2026,11,30,3,0); // 12.30 12:00 KST, 그 전에는 독립 문항 가림
 const V1=`너는 고등학교 2학년을 위한 영어 독해 코치야.
 나는 긴 문장에서 관계절 동사와 주절 동사를 자주 헷갈려.
 영어 문장을 보내면 내가 주절의 주어와 동사를 직접 찾도록 도와줘.
@@ -200,7 +201,7 @@ const L=[
  {h:"발표 입력 2",u:"실시간 전송 두 번째",x:"have built"},
  {h:"추가 예문",u:"짝 팀 비서 체험용",x:"The artists who visited our school have painted a mural."}]},
 {n:12,d:"wed",t:"독립 수행과 성찰",w:"12.30 수 12:00",c:[
- {h:"독립 수행 문장 D",u:"AI 없이 혼자 분석. 비서 입력 금지",x:D},
+ {h:"독립 수행 문장 D",u:"AI 없이 혼자 분석. 비서 입력 금지",x:D,open:OPEN12},
  {h:"혼자 남길 답 양식",u:"개인 메모",x:"주절 동사 전체: \n주어 전체: \n핵심 명사: \n다른 동사가 속한 절과 이유: "}]},
 {n:0,d:"com",t:"과목 공통 · 막혔을 때",w:"전 차시(주로 4~8차시)",c:[
  {g:"4~8차시 · 점검과 재시험",h:"직접 점검 체크리스트",u:"점검 AI 무응답 시, 내 프롬프트를 읽으며 확인",x:"□ 역할: 비서가 맡을 역할이 적혀 있는가\n□ 대상: 누구를 돕는지(학년, 과목, 약점)가 적혀 있는가\n□ 조건: 어떤 상황에서 무엇을 하는지 적혀 있는가\n□ 응답 방식: 말투, 길이, 한 번에 묻는 질문 수가 적혀 있는가\n□ 금지사항: 하지 않을 일(정답 먼저 말하기 등)이 적혀 있는가",m:"빈 항목이 있으면 그 항목 한 줄을 v1에 추가"},
@@ -239,12 +240,19 @@ L.forEach(l=>{
     const btn=el("button",null,"복사");btn.type="button";
     const pre=el("pre",null,c.x);
     btn.onclick=()=>copy(c.x,btn,pre);
+    if(c.open)hold(c,btn,pre);
     top.appendChild(left);if(!c.sel)top.appendChild(btn);card.appendChild(top);card.appendChild(pre);
     if(c.m)card.appendChild(el("p","note",c.m));
     s.appendChild(card);
   });
   main.appendChild(s);
 });
+function hold(c,btn,pre){
+  const reveal=()=>{if(Date.now()<c.open)return false;c.x=atob(c.x);pre.textContent=c.x;btn.style.display="";return true};
+  if(reveal())return;
+  pre.textContent="12.30 수 12:00 공개";btn.style.display="none";
+  const iv=setInterval(()=>{if(reveal())clearInterval(iv)},5000);
+}
 function show(n){
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="l"+n));
   nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.n==n?"true":"false"));
