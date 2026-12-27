@@ -43,6 +43,11 @@ section>p.when{margin:0 0 14px;color:var(--sub);font-size:14px}
 .card button{flex:none;border:0;border-radius:8px;background:var(--c);color:#fff;font:inherit;font-weight:700;font-size:15px;padding:9px 18px;cursor:pointer;min-width:92px}
 .card button.done{background:var(--ok)}
 .card pre{margin:0;padding:12px 14px;border-top:1px solid var(--line);background:#fbfcfd;white-space:pre-wrap;word-break:break-word;font-family:"D2Coding","Consolas","Malgun Gothic",monospace;font-size:15px;line-height:1.65;user-select:text;cursor:text}
+#survey{display:none;margin:0 0 18px;padding:20px 18px;border-radius:10px;background:var(--tue);color:#fff;text-decoration:none;text-align:center}
+#survey b{display:block;font-size:21px}
+#survey span{font-size:15px}
+body.hold #survey{display:block}
+body.hold header .links>:not(.code){display:none}
 .lockmsg{border:1px dashed var(--line);border-radius:10px;background:var(--card);padding:34px 16px;text-align:center;font-size:18px;font-weight:700;color:var(--sub)}
 #teacher{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:6px;background:#1c2430;color:#fff;font-size:13px;font-weight:700}
 #teacher[hidden]{display:none}
@@ -60,11 +65,11 @@ footer{max-width:920px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-s
 <button id="qr" type="button" title="크게 보기" aria-label="이 페이지 QR 크게 보기"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEIAQAAAACLjVdSAAABUElEQVR42u2ZQbLDMAxCeZ3e/8p0geS4f/MPQJMZ11W8CSMBUrD+uV76neg98ZbIzpqtkfxE6/CQJQlhGQsk4Y0W4iEkJy+SE/iJFlfUoOAHmWqGOSBANZ9OYoRHkTDCGy3DQ/aplu97H3fhgb/3HDqt5Q/mDnHYDJeQnz4+HRd2VHY41ciV/sNCef2FJshEdhv9mPPyBIwxYrGrffpi2drlxPK/Tl9eqZcpEQcK7h6vTm+5Wtvo79aPqetvCYc6jcvSKRPo449XiOKrQiSLkzWF/mMVJQQ62DDmtW8+lvx4KsQslaBOvV2ltW2t1I7c9PUvPhNCGGodkq3U22seFM/uaXVDK7XzD6dcxpdmqfOn13xdl65whLd3vj6rdy5UyR/vq3KmwefgU8gf93zdHDYxQtjd8/XjwfZbFJX8wZUfPMZ0dLd3vv77vv878ff6ACP9y+Hcgos+AAAAAElFTkSuQmCC" alt="이 페이지로 연결되는 QR"><span>QR 크게</span></button>
 <h1>Study Hacker 프롬프트 복사판</h1>
 <p>동백고 2학년 ·영어 주절 찾기 코치 · 12차시. 차시 선택 후 「복사」 클릭, AI 대화창 또는 LMS 입력란에 붙여넣기(Ctrl+V).</p>
-<p class="links"><a class="lms" href="https://dissac.com/student/login" target="_blank" rel="noopener">학생용 LMS 열기</a><a href="https://dissac.com/student/review/" target="_blank" rel="noopener">지난 수업 복습</a><a href="https://ax-demos.vercel.app/studyhacker/sheet/" target="_blank" rel="noopener">종이 활동지</a><span>AI 도구</span><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a></p>
+<p class="links"><a class="lms code" href="https://ax-demos.vercel.app/studyhacker/code/" target="_blank" rel="noopener">내 코드 복사</a><a class="lms" href="https://dissac.com/student/login" target="_blank" rel="noopener">학생용 LMS 열기</a><a href="https://dissac.com/student/review/" target="_blank" rel="noopener">지난 수업 복습</a><a href="https://ax-demos.vercel.app/studyhacker/sheet/" target="_blank" rel="noopener">종이 활동지</a><span>AI 도구</span><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a></p>
 <p id="teacher" hidden>강사용 미리보기 · 전체 차시 열림</p>
 </header>
 <nav id="nav" aria-label="차시 선택"></nav>
-<main id="main"></main>
+<main id="main"><a id="survey" href="https://ax-demos.vercel.app/studyhacker/code/"><b>사전 설문 · 내 코드 복사</b><span>학번 입력 → 코드 복사 → 설문 화면 열기</span></a></main>
 <footer>
 <p>v1, v2, v3는 가상 사례(하늘, 문장탐정단)의 예시. 실제 제출은 각자 작성한 문장 기준. 실명, 학번, 접속 코드 입력 금지.</p>
 </footer>
@@ -76,9 +81,11 @@ const B="The students who joined the science club have built a simple robot.";
 const C="The books that our teacher recommended are on the top shelf.";
 const D="VGhlIHRlYW0gdGhhdCB3b24gdGhlIGNvbnRlc3QgaGFzIGRlc2lnbmVkIGEgbmV3IGdhbWUu";
 const OPEN12=Date.UTC(2026,11,30,3,0); // 12.30 12:00 KST, 그 전에는 독립 문항 가림
-const OPENDAY={tue:[Date.UTC(2026,11,28,15,0),"12.29 화 공개"],wed:[Date.UTC(2026,11,29,15,0),"12.30 수 공개"]}; // 각 수업일 00:00 KST
+const HOLD=true; // 설문 동안 1~4차시와 공통 가림. false로 바꾸면 바로 공개
+const OPENDAY={...(HOLD?{mon:[Infinity,"설문 후 선생님 안내에 따라 공개"],com:[Infinity,"설문 후 선생님 안내에 따라 공개"]}:{}),tue:[Date.UTC(2026,11,28,15,0),"12.29 화 공개"],wed:[Date.UTC(2026,11,29,15,0),"12.30 수 공개"]}; // 각 수업일 00:00 KST
 const TEACHER=new URLSearchParams(location.search).has("teacher"); // ?teacher 주소는 잠금 없음
 document.getElementById("teacher").hidden=!TEACHER;
+document.body.classList.toggle("hold",HOLD&&!TEACHER);
 const V1=`너는 고등학교 2학년을 위한 영어 독해 코치야.
 나는 긴 문장에서 관계절 동사와 주절 동사를 자주 헷갈려.
 영어 문장을 보내면 내가 주절의 주어와 동사를 직접 찾도록 도와줘.

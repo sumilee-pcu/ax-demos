@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>내 코드 복사 | Study Hacker</title>
+<style>
+:root{--ink:#1c2430;--sub:#5b6676;--line:#d9dee6;--bg:#f5f7fa;--card:#fff;--g:#0b7a53;--b:#1f5fbf}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:16px 20px}
+h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;color:var(--sub);font-size:14px}
+main{max-width:560px;margin:0 auto;padding:18px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c,var(--g));border-radius:10px;padding:14px 16px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:18px}
+label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}
+input{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:1px solid #9aa4b2;border-radius:8px;letter-spacing:1px}
+button,a.go{font:inherit;font-weight:700;border:0;border-radius:8px;cursor:pointer;color:#fff;background:var(--c,var(--g))}
+#find{width:100%;margin-top:14px;padding:12px;font-size:18px}
+#find:disabled{opacity:.6}
+.row{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0}
+.row div{flex:1;min-width:0}
+.row span{display:block;font-size:13px;color:var(--sub);font-weight:700}
+.row b{font-family:Consolas,"D2Coding",monospace;font-size:28px;letter-spacing:3px;user-select:all}
+.row button{flex:none;min-width:92px;padding:11px 16px;font-size:16px}
+.row button.done{background:#1c2430}
+a.go{display:block;text-align:center;text-decoration:none;padding:12px;font-size:17px;margin-top:4px}
+.msg{margin:10px 0 0;font-size:15px;font-weight:700;color:#b3261e;min-height:1.6em}
+.note{margin:8px 0 0;font-size:13px;color:var(--sub)}
+#again{background:#fff;color:var(--ink);border:1px solid var(--line);padding:9px 16px;font-size:14px}
+</style>
+</head>
+<body>
+<header><h1>내 코드 복사</h1><p>동백고 Study Hacker · 2학년 5반 교실</p></header>
+<main>
+<form class="card" id="ask" autocomplete="off">
+<h2>학번 확인</h2>
+<div id="pwbox"><label for="pw">수업 암호</label><input id="pw" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></div>
+<label for="no">학번 5자리</label><input id="no" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="예: 20500">
+<button id="find" type="submit">내 코드 보기</button>
+<p class="msg" id="msg" role="alert"></p>
+<p class="note">학번은 이 기기에서 코드를 찾는 데만 사용하며 전송하지 않습니다.</p>
+</form>
+<div id="out" hidden>
+<section class="card" style="--c:var(--b)">
+<h2>1. 디지털새싹 설문</h2>
+<div class="row" id="svrow"><div><span>설문 참여 코드 6자리</span><b id="sv"></b></div><button type="button" data-copy="sv">복사</button></div>
+<p class="note" id="svnone">설문 참여 코드는 선생님께 받은 6자리 사용</p>
+<a class="go" href="https://newsac.kosac.re.kr/public/survey" target="_blank" rel="noopener noreferrer">설문 화면 열기</a>
+<p class="note">본인 이름과 Study Hacker 확인 후 참여</p>
+</section>
+<section class="card">
+<h2>2. 학생용 LMS</h2>
+<div class="row"><div><span>학교 코드</span><b id="sc"></b></div><button type="button" data-copy="sc">복사</button></div>
+<div class="row"><div><span>본인 학생 코드</span><b id="st"></b></div><button type="button" data-copy="st">복사</button></div>
+<a class="go" href="https://dissac.com/student/login" target="_blank" rel="noopener noreferrer">학생용 LMS 열기</a>
+</section>
+<button type="button" id="again">다른 학번 확인</button>
+</div>
+<section class="card" id="closed" hidden><h2>코드 안내 종료</h2><p class="note">수업이 끝나 코드 안내를 닫았습니다.</p></section>
+</main>
+<script>
+const DATA={"salt":"hcW3DOJyTS4/bkior0qnWw==","it":300000,"rec":{"0819af10aed0a26ca024367ff8a2bc3d":"MUVxAXzeYbu9fYXvI5bhs1wJqssRD6J2YkHhVNpTSrf8QOMSlndjlKVrtvC9lkRKnSzhI8NDG4GxJUn60EU9qxcnZwA9p0D0RfOcYfUl+WghhH6ghAwdp/M7B7s=","0a0c00c05b18c417ce7e22975e858341":"g45TiKfPKBD9kcEF0f4lWvHHNCS7EZaTaMrR5+PpPCMVdJqGBTxch6H+RohtCfczqJ26jI/LYNIJdzmnPsWupDQe51VfUbDBMhcOfBPsSPC4bqXGjD7GD7+FTmo=","184a6d8bce8d7e8016db6c4072e3c825":"q32FVophEhSNUJnimtbXGQLqOrnefo6xpbO+BjQWUC4Gpuu3Ladc+FRNt/bifGkEwbd9sIufWFyyNoWiBu15dx+eAlNE4O5L8cV98AojFcOTIfKCFVhoDjVkpNI=","1d3d1b5e5822e74736bfdf80c05b7bad":"+2Z4Q5ORbe8LZwlju9fQISEZM4xVK6XGXilfy73pYAaXSbNB0G9MTdtTvjcF6lzjm1s8SYrf0GkqFVlz5DGL3c6j3UC+1XnuutlpW3O6B+3BbYkZMk5Q8148rvI=","28f98bd390f9808e98e11e25a385d7d6":"TcnaZ6+rGuaBFJlmLXLB6QCIm3tXOhNAlM9qm5DgjwuMdWWIlfS/RjCmPZjpFuaLdJyVW/F19KDv2njUX/dGeOswYc70hVKylZxtZr/5hsmRvnkvCma/n2K93QI=","2e9fa195fbe0a9d5422301c53aee23a3":"hL0fF3ilc2Dt6ERZvVzsK/bG1pj8DKS/kVXo6/pEwRrChSuDknf0OUmRpNQLVUB0PeUlIDQ1ihu2GKYIBF4IyS3dK34SfdDpLXk0RjdVRMKf2KJVLRUJ3z1h0dE=","436e95e18b301ef1f9fcd0695728f960":"W0zm5p/Ndf1CxjkOh9l7opJrkHd/K3RF4QX/K/mc1UA8EnbbHi1sHLChtyCAvSsQLCMDMOHKbI/k79MLj+RcsRjtJ0l9JNl1qw+nuGzYuT8XBuDKGJqvbUdJAko=","46f93341c8d2124c8b048d94032781bb":"WS9XaWl7Fhv2OdFsEvk6yYLFEPi1/IHsa/XGPS9OOHo+IEhZjVxws+Ks2LQEL7rtQrYKllGC2tSipjlrbj4h+WpGIiVnri8yE3fUofRjnyh8qOQ1M7EXya9jpUw=","68d477d5e0689cc0d697f27744178767":"eKCWVc2ZRSGxAcA1IlEiJaJiGqMLmpSY38+iQZ+hdT+zLawK3/4pxH6PJZzjiMvdzWp1MBys18Ew/QEzkui+QAdVi1l7+FxV4zjpZCTy/EEvcUbhTXxFBLjiR7M=","6ba16aae657c3c98c2c5091888089d27":"YOQ8LAYzOjz3UTmo5ArGg8RoDxpYxsqgvp1lspyEe//7y6FPXR/Eng9ctYKo2nBUI0d9+ez9+1edTslVj6deY/XU0mihpWPSAC0LSLnEeHONA9gAiVm/ypUxQ+Y=","7341a2e2e372063d6825dda5c53ea303":"qRCFWsKuasGGTl5RUEU0tde1U71OAos+FFmQe48P0I7MWdnIMNlA+ETigazwV+FiTWm7x7P1tTRxr5zHUPd/cBeSk4TYyRCPO02S6abYFeK/Cu7CygJwaN4Z06Y=","88b13f27d06b70738168951877e938e4":"mLGixCtnO+KVP4C9cFW3HUZWevhZNlvxggcCvB6XB6umfxAe7nZndEygNmXzmk3EFnm4C4D2qDFIqnUu/ph2U23nN/in8DO8kks0Bk5I3QzThTaIXT2mqHtzzWA=","93cc97947b60f1a85180a40691a32ca8":"lNuAhU0NUHHD2XLNm4rr08vr8jIIOXWr6FEQumf0WuG2VH7O2KRvl8x+Fwu13ZBd0f5PD6f3vubHTnr6uU1MaLVDN7qWDcasmLLBLbrBDktLfY9xYyx2LUr4/Ps=","9d66e3681eaaf59d93af892bd39991b3":"7ysYxRCZt+1TxNZEAvuDzc6tCRIYRAWdNu93L9evm/J9io/1WzmAIqzFiZppgS+58kNsYQXKfueRsFnnFDozRjbEqnkQecfBAqGPK8BoBjCf6AAWPDyGbvRmTmw=","a187fdfacf3e2867c8c9fdcdc9f60d5a":"GB5VwnGKCzTB2LzMp/KZepl9HHBVdx4c+0ptnS2gGor4dTa0anq66zJAGDd56pzIZFSdDamMY2h6dSEbWTrUxvU0bCz/7PWmT8kwhJsvsoxTW1k+YZhWD+D5hMM=","aa271d0403f8a0701e6fcb2f7ba9d1b2":"6j46ZiaZXIVJOWxwaTrdTPjGtYczhoTV2/7gqtJp3yJnsrd/hTYAtJATZlotjJqt+k17zcZP/hanmVw+aq7E3EKzXsOAqyShPuYOKILycI34ZYIhXlKcxvu07Lk=","ae82faa3ef9ec9734def0cc540f77cd6":"H7VADms9feOf+s7tdgvuKXZ8qGENE+YooCRTx8Y/UTGUcEPTfoWQuyX/ZYNKaepf1oUbtxXSmS7a0DW6z8oK0WbysnlFsxJl9PcDffQXjgBRVOOfRo2mblRAsGA=","b2a6708c77290917898394c777191312":"IRAx5IS/wTnnlaTGnoaFF2frnZHmB7m7z3EzQh3KbAb2/zWVy88bWOvnXeHK4Dx79H3x3oa5X1j+hS7o8E5PjbRv3RoQOzbIlkpkq87astQhx6POR6SM7/jsBec=","bcd3e56d28e102b5e6771dcdbef3283e":"uEP19NSbzg3/YvUxvy31dRH9M4Eg7Q9PN7LynJE3XZ9OEL/iO5+nqJnzZ65OtKZKPzRNpvQnLDxHyj7y5XFQNPMYOGixQ0lMH1r8K1wCaFC/l/s4O69PePq/7oE=","c77b5103bd454fa2d0fc47b606060c15":"XBRpyd/8W5Lw6S6iugC4RaxJioi+x5IlkIhAxQXiGaFh9oxnfRFgZa0BmsNveuyCtq6L+nSKO9wLV3iWyjwyyMrTxRXnd3EwMAbf+4nfPnAHloZODblnkoW05T4=","c7ab713d1254549fa30290ecce50c563":"iN96I2L4RjoWn/wkuk3Xjovudar4Lp7brcRbyxRVIB3t30F0kXe/YqF7g1DbHa4t8K/H0JpgW6H+eVu6BT4P4TpJdyVxsH9zaPVxCTEV8XPfa8e4TUa+ar3Vw9k=","c8bd1f172b444b0126a483da7521e05c":"y/UVZ9F8a/zrSYWjrJW47g+HDXCSJdHbSdCEVBWCt7vHBFOL8WpFVw9szSn4TwzCSJaAdP16AiaR6g3nsmE9hV04+WpCN4NQRAxdSJvWqDvcmvTfgGMab2kAd3U=","ca67e6886dc2a58617834112426c9230":"Bkb0BJA+DdHcWwwVbgb9KqOvrBOJfoQuRLli82J+tXtZos3GCUiilfIf7CzPY81spWn+uX5/mJ6pvNDiHrctzCvgSVe37IhzqhhM70TDsuYS2mIbFdgsouwRe5U=","cd1167f7d871e4138b587fef6dd51e86":"cxNEGQcvnvpDO9/IMFXCjqHaAmTjblMawJO1tGoa6M/w94eA2D+yXYE89dAyWMIjKp2yZiI714ZGkf+SK0FzMFY5XKc8MZO/5RvDQmDzBz1TYtPIbnjhHdx+I0A=","d3be75d16041f044300b4203e053120c":"Waf9SSxy1XP0tggUbpGUtBRJdLuSG2gGOuBzxzka+NcRT1Gjxp1Yo6vFxgKdVYgjCZrQ7zds4J2nAKPxJs8wjPT0EbV1zQhchTA555Ju5IKivpzZvTDosFDpATs=","d5b108e32428d7198208f43c1b8444ff":"vcgP75ow/LzWXX/DGcuqK8adC768RpjsAyUrIKxRh5z3B6xinQPqekVhppraxtzaJwI0I/UGf2CuAek+18+319JKuSxbZJVsBj5s0Sz0HY3zFDk9UFCGm1AO9gs=","d611daa842d18f024b4162aa00b9c7be":"LUxs3/u2/BLJW+X6ZmGRHhlmeqzmbnHBizquoZNa8PYDUMrQN4MQLU0mT5P9atTz7J6oQURnK3LSJzrVA3tk+2Cs9YMhvk90akbiuB7nGXvTRmjkLwaEX/+b/nY=","dfb6ab21a25b0c24e03fe705e24065b7":"NB1yKCuW+KctUTs/Bkyf75LN0hHuMhsZ8+Bdp81jA1XjREV6658GKtQTSCJlgwVolc0i36w1eUt8qkazU6bNkZ2bF1rhKOAKp9FkzuDbW9OXuEV3AXyT6cAu2rw=","e6f495c03e553f0ca8877ba89c9681a8":"vurWQngqaUau1OP1WTR1HgAfmWhKW+4sUl8M5S7dse3ObKelWyYGIWIZ0ClYWbdsbEEEQYqG6hGjGu4266ehk7Gc4YlyREnCUp5rOzBO4YvlqZg7MQmprR7qfdY=","eed422e7648c096c7c0e0db3bca80103":"WxiThKae3zH/fINwmsWSXoc59gLlkNgKE2KEtxNvEN44qjFJKeJwOt8NdPULImAVlXkzrLpIH/JC6wfeczPvSOBirqcitlWGOsxZ191yZ1eZ4HwpGSOhzi5tH0w=","f9f37a11fec3324206dbc60cc4120408":"JWpvI1PNCRewA+veQBtjFwgMx7VGhsOE/d6kaMC6HsibM6M7z2wJkIjH/tjGo99ZS9fO5fZYmw2NNc9v+Vg72fx2XqfqeBztpLDHdVC+rvtFCoRLcmj3k/ChxgQ="}};
+const CLOSE=Date.UTC(2026,11,31,15,0);
+const $=i=>document.getElementById(i);
+let pw="";
+try{
+  const h=new URLSearchParams(location.hash.slice(1)).get("k");
+  if(h){sessionStorage.setItem("shk",h);history.replaceState(null,"",location.pathname)}
+  pw=sessionStorage.getItem("shk")||"";
+}catch(e){pw=new URLSearchParams(location.hash.slice(1)).get("k")||""}
+$("pwbox").hidden=!!pw;
+if(Date.now()>=CLOSE){$("ask").hidden=true;$("closed").hidden=false}
+const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function look(p,no){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(p+"|"+no),"PBKDF2",false,["deriveBits"]);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:un(DATA.salt),iterations:DATA.it},base,384));
+  const id=[...bits.slice(0,16)].map(x=>x.toString(16).padStart(2,"0")).join("");
+  const r=DATA.rec[id]; if(!r) return null;
+  const key=await crypto.subtle.importKey("raw",bits.slice(16,48),"AES-GCM",false,["decrypt"]);
+  const raw=un(r);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},key,raw.slice(12));
+  return JSON.parse(new TextDecoder().decode(pt).trim());
+}
+$("ask").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const p=(pw||$("pw").value).trim().toLowerCase(), no=$("no").value.replace(/\D/g,"");
+  $("msg").textContent="";
+  if(!p){$("msg").textContent="수업 암호를 입력해 주세요.";return}
+  if(!no){$("msg").textContent="학번을 입력해 주세요.";return}
+  $("find").disabled=true;$("find").textContent="확인 중";
+  try{
+    const r=await look(p,no);
+    if(!r){$("msg").textContent="일치하는 코드가 없습니다. 학번과 수업 암호를 확인해 주세요.";pw="";$("pwbox").hidden=false;$("pw").value=p;try{sessionStorage.removeItem("shk")}catch(e){}}
+    else{
+      try{sessionStorage.setItem("shk",p)}catch(e){} pw=p;
+      $("sc").textContent=r.s;$("st").textContent=r.c;$("sv").textContent=r.v||"";
+      $("svrow").hidden=!r.v;$("svnone").hidden=!!r.v;
+      $("ask").hidden=true;$("out").hidden=false;scrollTo(0,0);
+    }
+  }catch(err){$("msg").textContent="이 브라우저에서는 열리지 않습니다. 크롬으로 다시 열어 주세요."}
+  $("find").disabled=false;$("find").textContent="내 코드 보기";
+});
+$("again").onclick=()=>{["sc","st","sv"].forEach(i=>$(i).textContent="");$("no").value="";$("pwbox").hidden=!!pw;$("out").hidden=true;$("ask").hidden=false;$("no").focus()};
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{
+  const t=$(b.dataset.copy).textContent;let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){
+    const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.append(a);a.select();
+    try{ok=document.execCommand("copy")}catch(e){} a.remove();
+  }
+  b.textContent=ok?"복사됨":"길게 눌러 복사";b.classList.toggle("done",ok);
+  setTimeout(()=>{b.textContent="복사";b.classList.remove("done")},1800);
+});
+</script>
+</body>
+</html>
