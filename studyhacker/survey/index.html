@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>설문 코드 복사 | Study Hacker</title>
+<style>
+:root{--ink:#1c2430;--sub:#5b6676;--line:#d9dee6;--bg:#f5f7fa;--b:#1f5fbf;--g:#0b7a53}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);padding:12px 16px}
+.in{max-width:640px;margin:0 auto}
+h1{margin:0;font-size:21px}
+header p{margin:2px 0 10px;color:var(--sub);font-size:14px}
+a.go{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:17px;color:#fff;background:var(--b);border-radius:8px;padding:11px}
+main{max-width:640px;margin:0 auto;padding:14px 16px 60px}
+form{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+input{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:1px solid #9aa4b2;border-radius:8px}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;cursor:pointer;color:#fff;background:var(--g)}
+form button{width:100%;margin-top:12px;padding:12px;font-size:18px}
+.msg{margin:10px 0 0;font-size:15px;font-weight:700;color:#b3261e}
+h2{margin:16px 0 6px;font-size:15px;color:var(--sub)}
+.row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px 8px 14px;margin:0 0 8px}
+.row span{flex:1;font-size:21px;font-weight:700}
+.row b{font-family:Consolas,"D2Coding",monospace;font-size:21px;letter-spacing:2px;user-select:all}
+.row button{flex:none;min-width:84px;padding:11px 12px;font-size:16px}
+.row.on{border:2px solid var(--b);background:#eef4fd}
+.row.on button{background:var(--ink)}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>설문 코드 복사</h1><p>내 학번 줄에서 복사 → 설문 화면에 붙여넣기</p>
+<a class="go" href="https://newsac.kosac.re.kr/public/survey" target="_blank" rel="noopener noreferrer">설문 화면 열기</a></div></header>
+<main>
+<form id="ask" autocomplete="off"><label for="pw">수업 암호</label><input id="pw" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"><button type="submit">목록 열기</button><p class="msg" id="msg" role="alert"></p></form>
+<div id="list"></div>
+<p id="closed" hidden>수업이 끝나 코드 안내를 닫았습니다.</p>
+</main>
+<script>
+const DATA={"salt": "J7qOcwd1NVmWJua4+Am/pA==", "it": 300000, "box": "Ivawch3zHFjx59trbnwNKDoWwy7EH/bB7DdCLC0GnUuykz0RRkvp3TiU5obSHbqJ7aOGcMKPN1NFcU0U9otIymqfguNBr01ctINFAF7w2buUkdi6Ts+66mSlw4l8Ze1EivH1sMouSIRTxZZYHGdq5fcjlIV3YzbvIUUATCgG4FQD3lxQaQIlJ0xzrUSHBsib8yICNXVZ2ANk1jSbQolMI1kwWW4nrwLvdq4jTgZP71Q3bgxz0kEsvXhNwYOa8p4tuq0mUSBP77oB/kPlPm52CdlOnYAlhcFlkQEs0+j//sNzHiIkqfnMcaBWTqqColD+4p5nIaeTOhh/sJqJayFYJ7psSof665CshTis6oUrw1WT+Um4bcplpwBxUcNIGyJZ5+107iKjS7UQ3hOfXT/oPDvjaPMA1/IQd8q9PSDjAQLXHIpJDruom0AgQUqVdOKgyCHYc1LvMZxCwkWtToeUztJKOZfGoXtFNmUekM+L//CW7m21djPQm27hwgoDqVPbK7SLvMGpLq1KtwSl+Wr+OXZ6BK0w2LkFeKQB8zdALhxi9JVBHV9+KCqAvDu2pXoAUcZqTu8Jz6831dzv6UaoH/U10O7v08QQG8FAlhEs3EZMqn/VXTQcaT/aZOKA+YFcVgBB8Qv16mxUA50OOnsHtDGO7wTpqhpuqFQBJMSn2qB8MoIABZ6IsHcMS1U/p4zk9kns6qzBwNhcbuQtYT49z2N9BYKRHAeAg84tyj13Mde7k3lBfi8gqbDXjp7AB7JWRpeZGLdt7qJbhxQbv668cHPf+daDXr4b92vyT8p75H/ZKcLBYQbl/sH2U/AcJ1Qce2g5jFWrYplCQ5HzlA=="};
+const CLOSE=Date.UTC(2026,11,31,15,0);
+const $=i=>document.getElementById(i);
+const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function openList(p){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(p+"|list"),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:un(DATA.salt),iterations:DATA.it},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const raw=un(DATA.box);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},key,raw.slice(12))));
+}
+function draw(rows){
+  let ban="";
+  rows.forEach(([no,code])=>{
+    const n=Number(no.slice(1,3));
+    if(n!==ban){const h=document.createElement("h2");h.textContent="2학년 "+n+"반";$("list").append(h);ban=n}
+    const r=document.createElement("div");r.className="row";
+    const s=document.createElement("span"),b=document.createElement("b"),k=document.createElement("button");
+    s.textContent=no;b.textContent=code;k.type="button";k.textContent="복사";k.setAttribute("aria-label",no+" 설문 코드 복사");
+    k.onclick=()=>copy(code,k,r);r.append(s,b,k);$("list").append(r);
+  });
+}
+async function copy(t,k,r){
+  let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){
+    const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.append(a);a.select();
+    try{ok=document.execCommand("copy")}catch(e){} a.remove();
+  }
+  document.querySelectorAll(".row.on").forEach(x=>{x.classList.remove("on");x.querySelector("button").textContent="복사"});
+  r.classList.add("on");k.textContent=ok?"복사됨":"직접 입력";
+}
+async function go(p){
+  p=p.trim().toLowerCase();if(!p)return;$("msg").textContent="";
+  try{const rows=await openList(p);try{sessionStorage.setItem("shk",p)}catch(e){} $("ask").hidden=true;draw(rows)}
+  catch(e){$("ask").hidden=false;$("msg").textContent="수업 암호를 확인해 주세요."}
+}
+$("ask").addEventListener("submit",e=>{e.preventDefault();go($("pw").value)});
+if(Date.now()>=CLOSE){$("ask").hidden=true;$("closed").hidden=false}
+else{
+  let k=new URLSearchParams(location.hash.slice(1)).get("k")||"";
+  if(k)history.replaceState(null,"",location.pathname);
+  try{k=k||sessionStorage.getItem("shk")||""}catch(e){}
+  if(k){$("ask").hidden=true;go(k)}
+}
+</script>
+</body>
+</html>
